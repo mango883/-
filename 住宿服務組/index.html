@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>朝陽科技大學 住宿服務組 - 接駁車班次時間</title>
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. 頂部無縫公告跑馬燈 ==================== -->
+  <div class="marquee-bar">
+    <div class="marquee-badge" id="marqueeBadge">📢 重要快訊</div>
+    <div class="marquee-viewport" id="marqueeViewport" title="點擊或懸停可暫停閱讀">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 頁首與單一語言切換 ==================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <span class="brand-unit" id="brandUnit">朝陽科技大學 ｜ 學生事務處住宿服務組</span>
+        <h1 class="brand-title" id="brandTitle">接駁車班次時間</h1>
+        <p class="brand-sub" id="brandEffective">民國 115 年 8 月 8 日起適用</p>
+      </div>
+
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" data-lang="zh" onclick="setLanguage('zh')">繁體中文</button>
+        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn" data-lang="vi" onclick="setLanguage('vi')">Tiếng Việt</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. 最上方可翻頁輪播橫幅 ==================== -->
+  <section class="hero-carousel" id="heroCarousel">
+    <div class="carousel-slides" id="carouselSlides">
+     
+      <div class="carousel-slide">
+        <img src="img/車.png" alt="往二宿接駁車站與接駁巴士實景" />
+        <div class="slide-overlay">
+          <div class="slide-caption">
+            <span class="slide-tag" id="slide1Tag">往返校區與第二宿舍</span>
+            <h2 id="slide1Title">第二宿舍學生專車接駁服務</h2>
+            <p id="slide1Desc">車程約 8 分鐘，單趟投幣 15 元，持有月票或學期期票可無限次搭乘。</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="carousel-slide">
+        <img src="img/朝陽.jpg" alt="校區與第二宿舍上下車路線圖" />
+        <div class="slide-overlay">
+          <div class="slide-caption">
+            <span class="slide-tag" id="slide2Tag">候車安全提醒</span>
+            <h2 id="slide2Title">校區第二汽車停車場管制站旁候車</h2>
+            <p id="slide2Desc">請同學依現場標示排隊候車，上下車時務必留意左右來車。</p>
+          </div>
+        </div>
+      </div>
+    
+      <div class="carousel-slide">
+        <img src="img/朝陽2.jpg" alt="校內自動化繳費機位置" />
+        <div class="slide-overlay">
+          <div class="slide-caption">
+            <span class="slide-tag" id="slide3Tag">便捷自助繳費</span>
+            <h2 id="slide3Title">校內自動化繳費機購買月票／期票</h2>
+            <p id="slide3Desc">行政大樓(A)、管理大樓(T2)、宿舍大樓(R)皆可繳費，憑收據至住宿服務組換票。</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="carousel-slide">
+        <img src="img/車2.jpg" alt="台中公車281延路線圖" />
+        <div class="slide-overlay">
+          <div class="slide-caption">
+            <span class="slide-tag" id="slide4Tag">市區公車轉乘</span>
+            <h2 id="slide4Title">台中公車 281 延駛進第二宿舍</h2>
+            <p id="slide4Desc">往返霧峰農工與綠空鐵道（復興東路），提供同學更多元通勤選擇。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-arrow prev" onclick="moveSlide(-1)" aria-label="上一張">&#10094;</button>
+    <button class="carousel-arrow next" onclick="moveSlide(1)" aria-label="下一張">&#10095;</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </section>
+
+  <!-- ==================== 4. 輪播圖下方分頁導覽列 ==================== -->
+  <nav class="tab-nav-bar" id="tabNavBar">
+    <div class="tab-nav-inner">
+      <a href="#sec-schedule" class="nav-tab active" id="tabSchedule">接駁車時刻表</a>
+      <a href="#sec-notice" class="nav-tab" id="tabNotice">重要公告</a>
+      <a href="#sec-map" class="nav-tab" id="tabMap">乘車地圖與實景</a>
+      <a href="#sec-ticket" class="nav-tab" id="tabTicket">售票與購票流程</a>
+      <a href="#sec-bus281" class="nav-tab" id="tabBus281">281延公車</a>
+    </div>
+  </nav>
+
+  <!-- ==================== 5. 主內容區 ==================== -->
+  <main class="main-container">
+
+    <!-- 分頁一：日式乘換案內風格時刻表 -->
+    <section class="section-card" id="sec-schedule">
+      <div class="section-header">
+        <h2 class="section-title" id="secScheduleTitle">詳細時刻表</h2>
+      </div>
+
+      <div class="schedule-controls">
+        <div class="control-group">
+          <button class="pill-btn active" id="btnDirToCampus" onclick="setDirection('toCampus')">第二宿舍 → 校區</button>
+          <button class="pill-btn" id="btnDirToDorm" onclick="setDirection('toDorm')">校區 → 第二宿舍</button>
+        </div>
+        <div class="control-group">
+          <button class="pill-btn active" id="btnDayWeekday" onclick="setDayType('weekday')">平日班次</button>
+          <button class="pill-btn holiday" id="btnDayHoliday" onclick="setDayType('holiday')">假日／寒暑假班次</button>
+        </div>
+      </div>
+
+      <div class="route-banner">
+        <span id="routeBannerTitle">第二宿舍區 → 校區（第二汽車停車場）</span>
+        <span class="day-badge" id="routeBannerBadge">平日適用</span>
+      </div>
+      <div class="norikae-list" id="norikaeList"></div>
+    </section>
+
+    <!-- 分頁二：二宿接駁車重要公告 -->
+    <section class="section-card" id="sec-notice">
+      <div class="section-header">
+        <h2 class="section-title" id="secNoticeTitle">二宿接駁車重要公告</h2>
+      </div>
+
+      <div class="notice-highlight">
+        <h3 id="noticePromoTitle">【二宿接駁車重要公告】二宿續住生購買期票享九折優惠！</h3>
+        <p id="noticePromoBody">
+          各位二宿續住生們購買接駁車期票會有打九折的優惠（即為 <strong>1422 元</strong>），請在繳費機選擇
+          <span class="account-tag">◆ 應收帳款 ◆</span>
+          不要挑選第一頁的期票，不然還是繳納到沒優惠的喔！
+        </p>
+      </div>
+
+      <div class="vacation-box">
+        <p id="noticeVacationText">
+          <strong>重要提醒：</strong>暑假期間（6/21 至 9/8）皆為假日班次表；寒暑假期間視為假日。
+        </p>
+      </div>
+    </section>
+
+    <!-- 分頁三：乘車地圖與現場實景 -->
+    <section class="section-card" id="sec-map">
+      <div class="section-header">
+        <h2 class="section-title" id="secMapTitle">乘車地圖與候車處實景</h2>
+      </div>
+
+      <div class="media-grid">
+        <div class="photo-card">
+          <img src="img/地圖.png" alt="校區與第二宿舍路線圖" onclick="openLightbox(this.src)" />
+          <div class="photo-card-body">
+            <h4 id="mapCard1Title">上下車地點路線標示</h4>
+            <p id="mapCard1Desc">第二宿舍區（距校區 2km）與校內第二汽車停車場管制站旁皆設有專屬接駁停靠站（點擊圖片可放大檢視）。</p>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img src="img/車.png" alt="往二宿接駁車站牌" onclick="openLightbox(this.src)" />
+          <div class="photo-card-body">
+            <h4 id="mapCard2Title">候車處排隊與安全指引</h4>
+            <p id="mapCard2Desc">汽二停上車處請同學依指示排隊候車，並務必小心左右來車（點擊圖片可放大檢視）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁四：售票資訊與自動化繳費機三步驟 -->
+    <section class="section-card" id="sec-ticket">
+      <div class="section-header">
+        <h2 class="section-title" id="secTicketTitle">接駁車售票資訊與購票流程</h2>
+      </div>
+
+      <div class="ticket-rules">
+        <p id="ticketIntro">
+          第二宿舍接駁車每趟 15 元，採投幣式搭乘，亦可購買月票、期票，詳情請至第一宿舍輔導室或第二宿舍輔導室詢問。
+        </p>
+        <div class="price-pills">
+          <span class="price-pill" id="pillSingle">單趟投幣：15 元（僅收硬幣）</span>
+          <span class="price-pill" id="pillMonthly">月票：440 元（1 個月）</span>
+          <span class="price-pill" id="pillTerm">期票：1580 元（6 個月）</span>
+          <span class="price-pill accent" id="pillDiscount">二宿續住生期票 9 折：1422 元</span>
+        </div>
+        <ol class="rule-list" id="ticketRuleList">
+          <li>月票、期票請先至校內自動化繳費機繳費，再憑收據至第一宿舍（R-106）或第二宿舍辦公室換取車票。</li>
+          <li>持月票可於當月無限次數搭乘。</li>
+          <li>持期票可於當學期無限次數搭乘。</li>
+        </ol>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-header" id="step1Head">STEP 1｜到校內「自動化繳費機」繳費</div>
+          <img src="img/機器位置.png" alt="自動化繳費機位置" onclick="openLightbox(this.src)" />
+          <div class="step-body" id="step1Body">
+            設置地點：(1) 行政大樓 (A)、(2) 管理大樓 (T2)、(3) 宿舍大樓 (R)。
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-header" id="step2Head">STEP 2｜「自動化繳費機」操作流程</div>
+          <img src="img/機器操作.png" alt="操作流程畫面" onclick="openLightbox(this.src)" />
+          <div class="step-body" id="step2Body">
+            點選「在校生」→ 輸入學號與出生年月日（4碼）→ 選擇「接駁車月票」或「接駁車期票」（續住生優惠請選「應收帳款」）。
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-header" id="step3Head">STEP 3｜持「繳費收據」兌換車票</div>
+          <img src="img/機器操作.png" alt="兌換車票與搭車" onclick="openLightbox(this.src)" />
+          <div class="step-body" id="step3Body">
+            拿「繳費收據」至住宿服務組（第一宿舍 R-106 或第二宿舍辦公室）核對換領實體車票。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁五：台中公車 281 延 -->
+    <section class="section-card" id="sec-bus281">
+      <div class="section-header">
+        <h2 class="section-title" id="secBus281Title">台中公車 281 延（駛進第二宿舍）</h2>
+      </div>
+
+      <div class="bus281-box">
+        <img class="bus281-img" src="img/281.png" alt="台中公車281延路線與時刻表" onclick="openLightbox(this.src)" />
+        <div class="bus281-info">
+          <h3 id="bus281Sub">也可多加利用 281 延公車（中台灣客運 0800-676-676）</h3>
+          <p id="bus281Desc">另有台中公車 281 延延長駛進朝陽科技大學第二宿舍，往返「綠空鐵道（復興東路） ↔ 霧峰農工」（點擊左側圖片可放大查看完整站牌與時刻表）。</p>
+          <div class="bus281-times" id="bus281Times">
+            <p><strong>新光里（新福路）→ 朝陽科大第二宿舍（平日／例假日）：</strong><br />05:40、06:10、06:40、09:40、10:10、10:45、14:40、15:10、15:40</p>
+            <p style="margin-top:8px;"><strong>朝陽科大第二宿舍 → 新光里（新福路）（平日／例假日）：</strong><br />07:40、08:10、08:40、11:40、12:10、12:45、16:40、17:10、17:45</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 6. 深海藍雙欄頁尾 (Footer) ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-contact">
+          <h3 class="footer-col-title" id="footerUnitTitle">朝陽科技大學 ｜ 學生事務處住宿服務組</h3>
+          <p id="footerAddr">地址：413310 台中市霧峰區吉峰東路 168 號</p>
+          <p id="footerTel">電話：886-4-2332-3000 &nbsp;｜&nbsp; 傳真：886-4-2374-2305</p>
+          <p id="footerExt">住宿服務組：分機 5087</p>
+          <p><span id="footerEmailLabel">電子信箱：</span><a href="mailto:stafof@cyut.edu.tw">stafof@cyut.edu.tw</a></p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" id="footerExtGridTitle">校內單位分機</h3>
+          <div class="ext-grid" id="extGrid"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footerCopyright">© 朝陽科技大學 學生事務處住宿服務組 ｜ 本組保有班次調整之權利</span>
+        <button class="back-top-btn" id="backTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">回到頁面頂端 ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 圖片點擊放大燈箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="放大預覽" />
+  </div>
+
+  <!-- ==================== 7. 互動邏輯與三語切換腳本 ==================== -->
+  <script>
+    // 1. 輪播橫幅控制
+    let currentSlide = 0;
+    const totalSlides = 4;
+    const slidesEl = document.getElementById("carouselSlides");
+    const dotsEl = document.getElementById("carouselDots");
+
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement("button");
+      dot.className = "carousel-dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `第 ${i + 1} 張`);
+      dot.onclick = () => goToSlide(i);
+      dotsEl.appendChild(dot);
+    }
+
+    function goToSlide(idx) {
+      currentSlide = (idx + totalSlides) % totalSlides;
+      slidesEl.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll(".carousel-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === currentSlide);
+      });
+    }
+
+    function moveSlide(step) {
+      goToSlide(currentSlide + step);
+    }
+
+    let carouselTimer = setInterval(() => moveSlide(1), 5000);
+    const heroEl = document.getElementById("heroCarousel");
+    heroEl.addEventListener("mouseenter", () => clearInterval(carouselTimer));
+    heroEl.addEventListener("mouseleave", () => {
+      carouselTimer = setInterval(() => moveSlide(1), 5000);
+    });
+
+    // 手機觸控左右滑動
+    let touchStartX = 0;
+    heroEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroEl.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) moveSlide(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // 2. 跑馬燈點擊暫停
+    const marqueeViewport = document.getElementById("marqueeViewport");
+    marqueeViewport.addEventListener("click", () => {
+      marqueeViewport.classList.toggle("paused");
+    });
+
+    // 3. 時刻表資料（平日 / 假日 × 雙向）
+    const scheduleData = {
+      toCampus: {
+        weekday: [
+          { dep: "07:30", arr: "07:38", last: false },
+          { dep: "07:45", arr: "07:53", last: false },
+          { dep: "08:00", arr: "08:08", last: false },
+          { dep: "08:30", arr: "08:38", last: false },
+          { dep: "09:30", arr: "09:38", last: false },
+          { dep: "11:30", arr: "11:38", last: false },
+          { dep: "12:30", arr: "12:38", last: false },
+          { dep: "15:00", arr: "15:08", last: false },
+          { dep: "17:00", arr: "17:08", last: false },
+          { dep: "19:00", arr: "19:08", last: false },
+          { dep: "21:30", arr: "21:38", last: true }
+        ],
+        holiday: [
+          { dep: "08:30", arr: "08:38", last: false },
+          { dep: "10:30", arr: "10:38", last: false },
+          { dep: "12:30", arr: "12:38", last: false },
+          { dep: "15:00", arr: "15:08", last: false },
+          { dep: "17:30", arr: "17:38", last: false },
+          { dep: "20:30", arr: "20:38", last: true }
+        ]
+      },
+      toDorm: {
+        weekday: [
+          { dep: "08:15", arr: "08:23", last: false },
+          { dep: "10:15", arr: "10:23", last: false },
+          { dep: "12:10", arr: "12:18", last: false },
+          { dep: "13:10", arr: "13:18", last: false },
+          { dep: "15:20", arr: "15:28", last: false },
+          { dep: "17:15", arr: "17:23", last: false },
+          { dep: "18:15", arr: "18:23", last: false },
+          { dep: "20:15", arr: "20:23", last: false },
+          { dep: "22:00", arr: "22:08", last: true }
+        ],
+        holiday: [
+          { dep: "09:00", arr: "09:08", last: false },
+          { dep: "11:30", arr: "11:38", last: false },
+          { dep: "14:00", arr: "14:08", last: false },
+          { dep: "16:30", arr: "16:38", last: false },
+          { dep: "19:00", arr: "19:08", last: false },
+          { dep: "21:30", arr: "21:38", last: true }
+        ]
+      }
+    };
+
+    // 4. 三語字典（確保全站真正切換單一語言）
+    const i18n = {
+      zh: {
+        marqueeBadge: "📢 重要快訊",
+        marqueeItems: [
+          "【二宿接駁車重要公告】二宿續住生購買期票享 9 折優惠（1422 元），繳費機請選 <span class='hl'>◆ 應收帳款 ◆</span>！",
+          "重要提醒：暑假期間（6/21 至 9/8）及寒假期間皆為假日班次表。",
+          "單趟投幣 15 元（僅收硬幣），月票 440 元／期票 1580 元，亦可搭乘台中公車 281 延直達二宿。"
+        ],
+        brandUnit: "朝陽科技大學 ｜ 學生事務處住宿服務組",
+        brandTitle: "接駁車班次時間",
+        brandEffective: "民國 115 年 8 月 8 日起適用",
+        slide1Tag: "往返校區與第二宿舍",
+        slide1Title: "第二宿舍學生專車接駁服務",
+        slide1Desc: "車程約 8 分鐘，單趟投幣 15 元，持有月票或學期期票可無限次搭乘。",
+        slide2Tag: "候車安全提醒",
+        slide2Title: "校區第二汽車停車場管制站旁候車",
+        slide2Desc: "請同學依現場標示排隊候車，上下車時務必留意左右來車。",
+        slide3Tag: "便捷自助繳費",
+        slide3Title: "校內自動化繳費機購買月票／期票",
+        slide3Desc: "行政大樓(A)、管理大樓(T2)、宿舍大樓(R)皆可繳費，憑收據至住宿服務組換票。",
+        slide4Tag: "市區公車轉乘",
+        slide4Title: "台中公車 281 延駛進第二宿舍",
+        slide4Desc: "往返霧峰農工與綠空鐵道（復興東路），提供同學更多元通勤選擇。",
+        tabSchedule: "接駁車時刻表",
+        tabNotice: "重要公告",
+        tabMap: "乘車地圖與實景",
+        tabTicket: "售票與購票流程",
+        tabBus281: "281延公車",
+        secScheduleTitle: "詳細時刻表",
+        btnDirToCampus: "第二宿舍 → 校區",
+        btnDirToDorm: "校區 → 第二宿舍",
+        btnDayWeekday: "平日班次",
+        btnDayHoliday: "假日／寒暑假班次",
+        routeToCampus: "第二宿舍區 → 校區（第二汽車停車場）",
+        routeToDorm: "校區（第二汽車停車場） → 第二宿舍區",
+        dayBadgeWeekday: "平日適用",
+        dayBadgeHoliday: "假日／寒暑假適用",
+        durationText: "(8分)",
+        lineName: "朝陽二宿接駁專車（直達）",
+        fareText: "15元 / 月期票",
+        badgeScheduled: "指定時刻",
+        badgeLast: "末班車",
+        transferText: "轉乘<br>0回",
+        detailText: "詳情 »",
+        drawerTip: "乘車提醒：請提前 5 分鐘至候車區依序排隊，上車投幣 15 元或出示有效月／期票。",
+        secNoticeTitle: "二宿接駁車重要公告",
+        noticePromoTitle: "【二宿接駁車重要公告】二宿續住生購買期票享九折優惠！",
+        noticePromoBody: "各位二宿續住生們購買接駁車期票會有打九折的優惠（即為 <strong>1422 元</strong>），請在繳費機選擇 <span class='account-tag'>◆ 應收帳款 ◆</span> 不要挑選第一頁的期票，不然還是繳納到沒優惠的喔！",
+        noticeVacationText: "<strong>重要提醒：</strong>暑假期間（6/21 至 9/8）皆為假日班次表；寒暑假期間視為假日。",
+        secMapTitle: "乘車地圖與候車處實景",
+        mapCard1Title: "上下車地點路線標示",
+        mapCard1Desc: "第二宿舍區（距校區 2km）與校內第二汽車停車場管制站旁皆設有專屬接駁停靠站（點擊圖片可放大檢視）。",
+        mapCard2Title: "候車處排隊與安全指引",
+        mapCard2Desc: "汽二停上車處請同學依指示排隊候車，並務必小心左右來車（點擊圖片可放大檢視）。",
+        secTicketTitle: "接駁車售票資訊與購票流程",
+        ticketIntro: "第二宿舍接駁車每趟 15 元，採投幣式搭乘，亦可購買月票、期票，詳情請至第一宿舍輔導室或第二宿舍輔導室詢問。",
+        pillSingle: "單趟投幣：15 元（僅收硬幣）",
+        pillMonthly: "月票：440 元（1 個月）",
+        pillTerm: "期票：1580 元（6 個月）",
+        pillDiscount: "二宿續住生期票 9 折：1422 元",
+        ticketRules: [
+          "月票、期票請先至校內自動化繳費機繳費，再憑收據至第一宿舍（R-106）或第二宿舍辦公室換取車票。",
+          "持月票可於當月無限次數搭乘。",
+          "持期票可於當學期無限次數搭乘。"
+        ],
+        step1Head: "STEP 1｜到校內「自動化繳費機」繳費",
+        step1Body: "設置地點：(1) 行政大樓 (A)、(2) 管理大樓 (T2)、(3) 宿舍大樓 (R)。",
+        step2Head: "STEP 2｜「自動化繳費機」操作流程",
+        step2Body: "點選「在校生」→ 輸入學號與出生年月日（4碼）→ 選擇「接駁車月票」或「接駁車期票」（續住生優惠請選「應收帳款」）。",
+        step3Head: "STEP 3｜持「繳費收據」兌換車票",
+        step3Body: "拿「繳費收據」至住宿服務組（第一宿舍 R-106 或第二宿舍辦公室）核對換領實體車票。",
+        secBus281Title: "台中公車 281 延（駛進第二宿舍）",
+        bus281Sub: "也可多加利用 281 延公車（中台灣客運 0800-676-676）",
+        bus281Desc: "另有台中公車 281 延延長駛進朝陽科技大學第二宿舍，往返「綠空鐵道（復興東路） ↔ 霧峰農工」（點擊左側圖片可放大查看完整站牌與時刻表）。",
+        bus281Times: "<p><strong>新光里（新福路）→ 朝陽科大第二宿舍（平日／例假日）：</strong><br />05:40、06:10、06:40、09:40、10:10、10:45、14:40、15:10、15:40</p><p style='margin-top:8px;'><strong>朝陽科大第二宿舍 → 新光里（新福路）（平日／例假日）：</strong><br />07:40、08:10、08:40、11:40、12:10、12:45、16:40、17:10、17:45</p>",
+        footerUnitTitle: "朝陽科技大學 ｜ 學生事務處住宿服務組",
+        footerAddr: "地址：413310 台中市霧峰區吉峰東路 168 號",
+        footerTel: "電話：886-4-2332-3000 ｜ 傳真：886-4-2374-2305",
+        footerExt: "住宿服務組：分機 5087",
+        footerEmailLabel: "電子信箱：",
+        footerExtGridTitle: "校內單位分機",
+        extensions: [
+          { name: "學生事務處", ext: "5002" },
+          { name: "生活輔導組", ext: "5012" },
+          { name: "課外活動組", ext: "5022" },
+          { name: "衛生保健組", ext: "5032" },
+          { name: "服務學習組", ext: "5042" },
+          { name: "學生發展中心", ext: "5056" },
+          { name: "住宿服務組", ext: "5087", highlight: true },
+          { name: "校安暨軍訓室", ext: "3043" },
+          { name: "體育室", ext: "3059" }
+        ],
+        footerCopyright: "© 朝陽科技大學 學生事務處住宿服務組 ｜ 本組保有班次調整之權利",
+        backTopBtn: "回到頁面頂端 ↑"
+      },
+      en: {
+        marqueeBadge: "📢 NOTICE",
+        marqueeItems: [
+          "[Important Notice] Returning Dorm II residents get 10% off term passes (NT$1,422). Select <span class='hl'>◆ Accounts Receivable ◆</span> on the kiosk!",
+          "Reminder: Weekend/holiday schedule applies from June 21 to September 8 and during winter/summer vacations.",
+          "Single trip fare is NT$15 (coins only). Monthly pass NT$440 / Term pass NT$1,580. City Bus 281 Ext. also serves Dorm II."
+        ],
+        brandUnit: "CYUT ｜ Housing Services Section, Office of Student Affairs",
+        brandTitle: "Shuttle Bus Schedule",
+        brandEffective: "Effective from August 8, 2026",
+        slide1Tag: "Campus ↔ 2nd Dormitory",
+        slide1Title: "2nd Dormitory Student Shuttle Bus Service",
+        slide1Desc: "Approx. 8-minute ride. NT$15 per trip (coins only), or unlimited rides with a monthly/term pass.",
+        slide2Tag: "Boarding Safety",
+        slide2Title: "Boarding at Car Parking Lot II Guard Station",
+        slide2Desc: "Please queue in order according to signs and watch out for traffic from both sides.",
+        slide3Tag: "Self-Service Payment",
+        slide3Title: "Buy Monthly / Term Passes at Campus Kiosks",
+        slide3Desc: "Available at Administration (A), Management (T2), and Dormitory (R) buildings. Exchange receipt at Housing Office.",
+        slide4Tag: "City Bus Connection",
+        slide4Title: "Taichung City Bus 281 Ext. to 2nd Dormitory",
+        slide4Desc: "Direct city bus connection between Greensky Railway and Wufeng Agr. Ind. High School.",
+        tabSchedule: "Timetable",
+        tabNotice: "Announcements",
+        tabMap: "Maps & Stops",
+        tabTicket: "Fares & How to Buy",
+        tabBus281: "City Bus 281 Ext.",
+        secScheduleTitle: "Shuttle Timetable",
+        btnDirToCampus: "2nd Dormitory → Campus",
+        btnDirToDorm: "Campus → 2nd Dormitory",
+        btnDayWeekday: "Weekdays",
+        btnDayHoliday: "Weekends & Vacations",
+        routeToCampus: "2nd Dormitory Complex → Campus (Car Parking Lot II)",
+        routeToDorm: "Campus (Car Parking Lot II) → 2nd Dormitory Complex",
+        dayBadgeWeekday: "Weekdays",
+        dayBadgeHoliday: "Holidays / Vacations",
+        durationText: "(8 min)",
+        lineName: "CYUT Dorm II Direct Shuttle",
+        fareText: "NT$15 / Pass",
+        badgeScheduled: "Scheduled",
+        badgeLast: "Last Bus",
+        transferText: "Transfer<br>0",
+        detailText: "Info »",
+        drawerTip: "Boarding Tip: Arrive 5 minutes early, queue in line, and prepare NT$15 in coins or your valid pass.",
+        secNoticeTitle: "Important Announcements",
+        noticePromoTitle: "[Important Notice] 10% Discount on Term Passes for Returning Dorm II Residents!",
+        noticePromoBody: "Returning Dorm II residents enjoy a 10% discount on term passes (<strong>NT$1,422</strong>). Please select <span class='account-tag'>◆ Accounts Receivable ◆</span> on the payment machine instead of the regular term pass on the first page!",
+        noticeVacationText: "<strong>Reminder:</strong> The weekend/holiday schedule is in effect from June 21 to September 8, and applies to all winter and summer vacations.",
+        secMapTitle: "Boarding Maps & Stop Locations",
+        mapCard1Title: "Pick-up & Drop-off Locations",
+        mapCard1Desc: "Dedicated stops are located at the 2nd Dormitory Complex (2km from campus) and near the Car Parking Lot II Guard Station (click image to enlarge).",
+        mapCard2Title: "Queuing & Traffic Safety",
+        mapCard2Desc: "Please line up according to the markings at Car Parking Lot II and watch carefully for oncoming vehicles (click image to enlarge).",
+        secTicketTitle: "Fares & Ticket Purchase Process",
+        ticketIntro: "The fare is NT$15 for a single trip (accepts coins only), or you can purchase monthly or term passes. Visit the 1st or 2nd Dormitory Office for inquiries.",
+        pillSingle: "Single Trip: NT$15 (Coins Only)",
+        pillMonthly: "Monthly Pass: NT$440 (1 Month)",
+        pillTerm: "Term Pass: NT$1,580 (6 Months)",
+        pillDiscount: "Returning Dorm II Term Pass (10% Off): NT$1,422",
+        ticketRules: [
+          "Purchase monthly or term passes at the on-campus automated payment machine, then bring the receipt to the 1st Dormitory Office (R-106) or 2nd Dormitory Office to exchange for a pass.",
+          "Monthly pass holders enjoy unlimited rides for the month.",
+          "Term pass holders enjoy unlimited rides during the semester."
+        ],
+        step1Head: "STEP 1｜Pay at Automated Payment Machine",
+        step1Body: "Locations: (1) Administration Building (A), (2) Management Building (T2), (3) Dormitory Building (R).",
+        step2Head: "STEP 2｜Automated Payment Machine Operation",
+        step2Body: "Select 'Student' → Enter Student ID & Birthdate (4 digits) → Select 'Shuttle Monthly/Term Pass' (or 'Accounts Receivable' for returning discount).",
+        step3Head: "STEP 3｜Exchange Receipt for Pass",
+        step3Body: "Bring your payment receipt to the Housing Services Section (1st Dormitory R-106 or 2nd Dormitory Office) to receive your shuttle pass.",
+        secBus281Title: "Taichung City Bus 281 Ext. (To 2nd Dormitory)",
+        bus281Sub: "You can also take City Bus 281 Ext. (Central Taiwan Bus: 0800-676-676)",
+        bus281Desc: "Taichung City Bus 281 Ext. extends directly into CYUT 2nd Dormitory, running between Greensky Railway (Fuxing E. Rd.) and Wufeng Agr. Ind. Senior High School (click image to enlarge).",
+        bus281Times: "<p><strong>Xinguang Vil. → CYUT 2nd Dormitory (Weekdays & Holidays):</strong><br />05:40, 06:10, 06:40, 09:40, 10:10, 10:45, 14:40, 15:10, 15:40</p><p style='margin-top:8px;'><strong>CYUT 2nd Dormitory → Xinguang Vil. (Weekdays & Holidays):</strong><br />07:40, 08:10, 08:40, 11:40, 12:10, 12:45, 16:40, 17:10, 17:45</p>",
+        footerUnitTitle: "CYUT ｜ Housing Services Section, Office of Student Affairs",
+        footerAddr: "Address: No. 168, Jifeng E. Rd., Wufeng Dist., Taichung City 413310",
+        footerTel: "Tel: 886-4-2332-3000 ｜ Fax: 886-4-2374-2305",
+        footerExt: "Housing Services Section: Ext. 5087",
+        footerEmailLabel: "Email: ",
+        footerExtGridTitle: "Campus Extensions",
+        extensions: [
+          { name: "Office of Student Affairs", ext: "5002" },
+          { name: "Student Assistance", ext: "5012" },
+          { name: "Extracurricular Activities", ext: "5022" },
+          { name: "Health Services", ext: "5032" },
+          { name: "Service-Learning", ext: "5042" },
+          { name: "Student Development", ext: "5056" },
+          { name: "Housing Services", ext: "5087", highlight: true },
+          { name: "Campus Security", ext: "3043" },
+          { name: "Physical Education", ext: "3059" }
+        ],
+        footerCopyright: "© CYUT Housing Services Section ｜ Reserves the right to adjust the schedule",
+        backTopBtn: "Back to Top ↑"
+      },
+      vi: {
+        marqueeBadge: "📢 THÔNG BÁO",
+        marqueeItems: [
+          "[Thông báo quan trọng] Sinh viên ở tiếp KTX số 2 được giảm 10% vé kỳ (1.422 Đài tệ). Hãy chọn <span class='hl'>◆ 應收帳款 ◆</span> trên máy!",
+          "Lưu ý: Lịch trình cuối tuần/ngày lễ áp dụng từ 21/6 đến 8/9 và trong suốt kỳ nghỉ hè, nghỉ đông.",
+          "Giá vé lượt 15 Đài tệ (chỉ nhận tiền xu). Vé tháng 440 Đài tệ / Vé kỳ 1.580 Đài tệ. Có tuyến xe buýt 281 kéo dài."
+        ],
+        brandUnit: "Đại học KHKT Triều Dương ｜ Ban Dịch vụ Ký túc xá",
+        brandTitle: "Thời gian các chuyến xe buýt nối chuyến",
+        brandEffective: "Có hiệu lực từ ngày 8 tháng 8 năm 2026",
+        slide1Tag: "Khuôn viên trường ↔ KTX số 2",
+        slide1Title: "Dịch vụ xe buýt đưa đón Ký túc xá số 2",
+        slide1Desc: "Thời gian di chuyển khoảng 8 phút. Giá vé 15 Đài tệ/lượt (tiền xu), hoặc đi không giới hạn với vé tháng/kỳ.",
+        slide2Tag: "An toàn chờ xe",
+        slide2Title: "Điểm đón tại Trạm kiểm soát Bãi đỗ xe ô tô số 2",
+        slide2Desc: "Vui lòng xếp hàng theo hướng dẫn và chú ý quan sát xe cộ hai bên khi lên xuống xe.",
+        slide3Tag: "Thanh toán tự động",
+        slide3Title: "Mua vé tháng / vé kỳ tại máy thanh toán tự động",
+        slide3Desc: "Đặt tại Tòa Hành chính (A), Tòa Quản lý (T2) và Ký túc xá (R). Mang biên lai đến văn phòng KTX để đổi vé.",
+        slide4Tag: "Xe buýt công cộng",
+        slide4Title: "Tuyến xe buýt Đài Trung 281 kéo dài vào KTX số 2",
+        slide4Desc: "Kết nối trực tiếp giữa Đường sắt Greensky và Trường Trung cấp Nông Công Vụ Phong.",
+        tabSchedule: "Lịch trình xe",
+        tabNotice: "Thông báo quan trọng",
+        tabMap: "Bản đồ & Điểm đón",
+        tabTicket: "Giá vé & Cách mua",
+        tabBus281: "Xe buýt 281 kéo dài",
+        secScheduleTitle: "Lịch trình chi tiết",
+        btnDirToCampus: "KTX số 2 → Trường",
+        btnDirToDorm: "Trường → KTX số 2",
+        btnDayWeekday: "Ngày thường",
+        btnDayHoliday: "Cuối tuần & Kỳ nghỉ",
+        routeToCampus: "Khu Ký túc xá số 2 → Trường (Bãi đỗ xe ô tô số 2)",
+        routeToDorm: "Trường (Bãi đỗ xe ô tô số 2) → Khu Ký túc xá số 2",
+        dayBadgeWeekday: "Ngày thường",
+        dayBadgeHoliday: "Ngày lễ / Nghỉ hè & đông",
+        durationText: "(8 phút)",
+        lineName: "Xe buýt KTX số 2 CYUT (Chạy thẳng)",
+        fareText: "15 Đài tệ / Vé tháng-kỳ",
+        badgeScheduled: "Giờ cố định",
+        badgeLast: "Chuyến cuối",
+        transferText: "Chuyển<br>0 lần",
+        detailText: "Chi tiết »",
+        drawerTip: "Lưu ý: Vui lòng có mặt trước 5 phút, xếp hàng trật tự và chuẩn bị 15 Đài tệ tiền xu hoặc vé tháng/kỳ hợp lệ.",
+        secNoticeTitle: "Thông báo quan trọng về xe buýt KTX số 2",
+        noticePromoTitle: "[Thông báo quan trọng] Giảm 10% vé kỳ cho sinh viên tiếp tục ở KTX số 2!",
+        noticePromoBody: "Sinh viên ở tiếp tại KTX số 2 mua vé kỳ sẽ được giảm 10% (còn <strong>1.422 Đài tệ</strong>). Vui lòng chọn mục <span class='account-tag'>◆ 應收帳款 ◆</span> trên máy thanh toán, không chọn vé kỳ ở trang đầu!",
+        noticeVacationText: "<strong>Lưu ý quan trọng:</strong> Lịch trình cuối tuần/ngày lễ áp dụng từ ngày 21/6 đến ngày 8/9; kỳ nghỉ hè và nghỉ đông được tính là ngày lễ.",
+        secMapTitle: "Bản đồ tuyến đường & Điểm đón thực tế",
+        mapCard1Title: "Vị trí điểm lên xuống xe",
+        mapCard1Desc: "Trạm dừng đặt tại Khu Ký túc xá số 2 (cách trường 2km) và cạnh Trạm kiểm soát Bãi đỗ xe ô tô số 2 (nhấn vào ảnh để phóng to).",
+        mapCard2Title: "Hướng dẫn xếp hàng an toàn",
+        mapCard2Desc: "Tại điểm đón Bãi đỗ xe ô tô số 2, sinh viên vui lòng xếp hàng theo vạch chỉ dẫn và cẩn thận xe qua lại (nhấn vào ảnh để phóng to).",
+        secTicketTitle: "Thông tin bán vé & Quy trình mua vé",
+        ticketIntro: "Mỗi chuyến xe buýt KTX số 2 có giá 15 Đài tệ (thả tiền xu), hoặc có thể mua vé tháng, vé kỳ. Liên hệ Phòng Tư vấn KTX số 1 hoặc số 2 để biết chi tiết.",
+        pillSingle: "Vé lượt: 15 Đài tệ (Chỉ tiền xu)",
+        pillMonthly: "Vé tháng: 440 Đài tệ (1 tháng)",
+        pillTerm: "Vé kỳ: 1.580 Đài tệ (6 tháng)",
+        pillDiscount: "Ưu đãi ở tiếp KTX 2 (Giảm 10%): 1.422 Đài tệ",
+        ticketRules: [
+          "Vui lòng mua vé tháng và vé kỳ tại máy tự động trong khuôn viên trường, sau đó mang biên lai đến Ban Dịch vụ KTX (KTX số 1, phòng R-106 hoặc KTX số 2) để đổi vé.",
+          "Người sở hữu vé tháng có thể đi không giới hạn số lần trong tháng đó.",
+          "Người sở hữu vé kỳ có thể đi không giới hạn số lần trong học kỳ đó."
+        ],
+        step1Head: "STEP 1｜Thanh toán tại Máy thanh toán tự động",
+        step1Body: "Vị trí đặt máy: (1) Tòa Hành chính (A), (2) Tòa Quản lý (T2), (3) Tòa Ký túc xá (R).",
+        step2Head: "STEP 2｜Quy trình thao tác trên máy tự động",
+        step2Body: "Chọn 'Sinh viên' → Nhập Mã số sinh viên & Ngày sinh (4 số) → Chọn 'Vé tháng/Vé kỳ' (Sinh viên ở tiếp chọn '應收帳款').",
+        step3Head: "STEP 3｜Mang biên lai đến đổi vé xe",
+        step3Body: "Mang biên lai thanh toán đến Ban Dịch vụ Ký túc xá (KTX số 1 phòng R-106 hoặc văn phòng KTX số 2) để nhận vé.",
+        secBus281Title: "Xe buýt Đài Trung 281 kéo dài (Vào KTX số 2)",
+        bus281Sub: "Có thể sử dụng thêm tuyến xe buýt 281 kéo dài (0800-676-676)",
+        bus281Desc: "Tuyến xe buýt Đài Trung 281 kéo dài chạy thẳng vào Ký túc xá số 2 ĐH Triều Dương, lộ trình Greensky Railway ↔ Trường Nông Công Vụ Phong (nhấn vào ảnh để phóng to).",
+        bus281Times: "<p><strong>Xinguang Vil. → KTX số 2 CYUT (Ngày thường & Lễ):</strong><br />05:40, 06:10, 06:40, 09:40, 10:10, 10:45, 14:40, 15:10, 15:40</p><p style='margin-top:8px;'><strong>KTX số 2 CYUT → Xinguang Vil. (Ngày thường & Lễ):</strong><br />07:40, 08:10, 08:40, 11:40, 12:10, 12:45, 16:40, 17:10, 17:45</p>",
+        footerUnitTitle: "Đại học KHKT Triều Dương ｜ Ban Dịch vụ Ký túc xá",
+        footerAddr: "Địa chỉ: Số 168, đường Jifeng Đông, khu Vụ Phong, TP. Đài Trung 413310",
+        footerTel: "Điện thoại: 886-4-2332-3000 ｜ Fax: 886-4-2374-2305",
+        footerExt: "Ban Dịch vụ Ký túc xá: Máy lẻ 5087",
+        footerEmailLabel: "Email: ",
+        footerExtGridTitle: "Số máy lẻ các đơn vị",
+        extensions: [
+          { name: "Phòng Công tác Sinh viên", ext: "5002" },
+          { name: "Tổ Tư vấn Đời sống", ext: "5012" },
+          { name: "Tổ Hoạt động Ngoại khóa", ext: "5022" },
+          { name: "Tổ Y tế Sức khỏe", ext: "5032" },
+          { name: "Tổ Học tập Phục vụ", ext: "5042" },
+          { name: "TT Phát triển Sinh viên", ext: "5056" },
+          { name: "Ban Dịch vụ Ký túc xá", ext: "5087", highlight: true },
+          { name: "Phòng An ninh Trường học", ext: "3043" },
+          { name: "Phòng Thể dục Thể thao", ext: "3059" }
+        ],
+        footerCopyright: "© Ban Dịch vụ Ký túc xá ĐH Triều Dương ｜ Chúng tôi có quyền điều chỉnh lịch trình xe buýt",
+        backTopBtn: "Lên đầu trang ↑"
+      }
+    };
+
+    let currentLang = "zh";
+    let currentDir = "toCampus";
+    let currentDay = "weekday";
+
+    function renderSchedule() {
+      const t = i18n[currentLang];
+      const list = scheduleData[currentDir][currentDay];
+      document.getElementById("routeBannerTitle").textContent =
+        currentDir === "toCampus" ? t.routeToCampus : t.routeToDorm;
+      document.getElementById("routeBannerBadge").textContent =
+        currentDay === "weekday" ? t.dayBadgeWeekday : t.dayBadgeHoliday;
+
+      const container = document.getElementById("norikaeList");
+      container.innerHTML = list
+        .map(
+          (item, idx) => `
+          <div class="norikae-row">
+            <div class="norikae-main">
+              <div class="vertical-badge ${item.last ? "last-bus" : ""}">
+                ${item.last ? t.badgeLast : t.badgeScheduled}
+              </div>
+              <div class="norikae-info">
+                <div class="time-line">
+                  <span>${item.dep}</span>
+                  <span class="arrow">→</span>
+                  <span>${item.arr}</span>
+                  <span class="duration">${t.durationText}</span>
+                </div>
+                <div class="route-sub">${t.lineName}</div>
+                <div class="fare-line">
+                  <span>${currentDir === "toCampus" ? t.btnDirToCampus : t.btnDirToDorm}</span>
+                  <span class="fare-price">${t.fareText}</span>
+                </div>
+              </div>
+            </div>
+            <div class="norikae-right" onclick="toggleDrawer(${idx})">
+              <div class="transfer-txt">${t.transferText}</div>
+              <div class="detail-link">${t.detailText}</div>
+            </div>
+          </div>
+          <div class="norikae-drawer" id="drawer-${idx}">${t.drawerTip}</div>
+        `
+        )
+        .join("");
+    }
+
+    function toggleDrawer(idx) {
+      const el = document.getElementById(`drawer-${idx}`);
+      if (el) el.classList.toggle("open");
+    }
+
+    function setDirection(dir) {
+      currentDir = dir;
+      document.getElementById("btnDirToCampus").classList.toggle("active", dir === "toCampus");
+      document.getElementById("btnDirToDorm").classList.toggle("active", dir === "toDorm");
+      renderSchedule();
+    }
+
+    function setDayType(day) {
+      currentDay = day;
+      document.getElementById("btnDayWeekday").classList.toggle("active", day === "weekday");
+      document.getElementById("btnDayHoliday").classList.toggle("active", day === "holiday");
+      renderSchedule();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.getElementById("marqueeBadge").textContent = t.marqueeBadge;
+      const marqueeHtml = [...t.marqueeItems, ...t.marqueeItems]
+        .map((txt) => `<span class="marquee-item">${txt}</span>`)
+        .join("");
+      document.getElementById("marqueeTrack").innerHTML = marqueeHtml;
+
+      const textIds = [
+        "brandUnit", "brandTitle", "brandEffective",
+        "slide1Tag", "slide1Title", "slide1Desc",
+        "slide2Tag", "slide2Title", "slide2Desc",
+        "slide3Tag", "slide3Title", "slide3Desc",
+        "slide4Tag", "slide4Title", "slide4Desc",
+        "tabSchedule", "tabNotice", "tabMap", "tabTicket", "tabBus281",
+        "secScheduleTitle", "btnDirToCampus", "btnDirToDorm", "btnDayWeekday", "btnDayHoliday",
+        "secNoticeTitle", "noticePromoTitle",
+        "secMapTitle", "mapCard1Title", "mapCard1Desc", "mapCard2Title", "mapCard2Desc",
+        "secTicketTitle", "ticketIntro", "pillSingle", "pillMonthly", "pillTerm", "pillDiscount",
+        "step1Head", "step1Body", "step2Head", "step2Body", "step3Head", "step3Body",
+        "secBus281Title", "bus281Sub", "bus281Desc",
+        "footerUnitTitle", "footerAddr", "footerTel", "footerExt", "footerEmailLabel",
+        "footerExtGridTitle", "footerCopyright", "backTopBtn"
+      ];
+      textIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && t[id] !== undefined) el.textContent = t[id];
+      });
+
+      document.getElementById("noticePromoBody").innerHTML = t.noticePromoBody;
+      document.getElementById("noticeVacationText").innerHTML = t.noticeVacationText;
+      document.getElementById("bus281Times").innerHTML = t.bus281Times;
+
+      document.getElementById("ticketRuleList").innerHTML = t.ticketRules
+        .map((rule) => `<li>${rule}</li>`)
+        .join("");
+
+      document.getElementById("extGrid").innerHTML = t.extensions
+        .map(
+          (item) => `
+          <div class="ext-card ${item.highlight ? "highlight" : ""}">
+            <span>${item.name}</span>
+            <span>${item.ext}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      renderSchedule();
+    }
+
+    // 5. 捲動自動高亮分頁導覽列
+    const sections = ["sec-schedule", "sec-notice", "sec-map", "sec-ticket", "sec-bus281"];
+    const navTabs = document.querySelectorAll(".nav-tab");
+
+    window.addEventListener("scroll", () => {
+      let currentId = sections[0];
+      sections.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec && window.scrollY >= sec.offsetTop - 110) {
+          currentId = id;
+        }
+      });
+      navTabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.getAttribute("href") === `#${currentId}`);
+      });
+    });
+
+    // 6. 燈箱預覽
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    setLanguage("zh");
+  </script>
+</body>
+</html>

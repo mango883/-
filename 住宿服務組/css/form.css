@@ -1,0 +1,1335 @@
+/* =========================================================
+   朝陽科技大學 學生事務處 住宿服務組 - 表單下載樣式表
+   五色規範：
+   - 深藍綠 Primary Dark : #084C61
+   - 青綠   Teal Accent  : #177E89
+   - 磚紅   Brick Red    : #DB3A34
+   - 暖黃   Warm Yellow  : #FFC857
+   - 深灰炭 Charcoal     : #323031
+   ========================================================= */
+
+:root {
+  --color-primary: #084C61;
+  --color-teal: #177E89;
+  --color-red: #DB3A34;
+  --color-yellow: #FFC857;
+  --color-charcoal: #323031;
+  --color-bg: #F5F7F8;
+  --color-surface: #FFFFFF;
+  --color-border: #D9E2E6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-charcoal);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================
+   頂部頁首與三語膠囊切換選單
+   ========================================================= */
+.site-header {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-bottom: 4px solid var(--color-teal);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 12px rgba(8, 76, 97, 0.2);
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-badge {
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.brand-sub {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.03em;
+}
+
+.brand-main {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.single-page-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-yellow);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 200, 87, 0.4);
+}
+
+.single-page-tag .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-yellow);
+}
+
+/* 三語膠囊切換選單 */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-charcoal);
+  padding: 4px;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: #E2E8F0;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.lang-btn:hover:not(.active) {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.lang-btn.active {
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================================
+   滿版公告照片循環輪播橫幅 (Hero Carousel)
+   ========================================================= */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+}
+
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  display: flex;
+  align-items: flex-end;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);
+  transition: transform 6s ease;
+}
+
+.carousel-slide.active .slide-bg {
+  transform: scale(1);
+}
+
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8, 76, 97, 0.94) 0%,
+    rgba(50, 48, 49, 0.62) 55%,
+    rgba(50, 48, 49, 0.3) 100%
+  );
+}
+
+.slide-content {
+  position: relative;
+  z-index: 3;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 68px 54px;
+  color: #FFFFFF;
+}
+
+.slide-tag {
+  display: inline-block;
+  background-color: var(--color-red);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(219, 58, 52, 0.45);
+}
+
+.slide-title {
+  font-size: 1.85rem;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.slide-desc {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 720px;
+  margin-bottom: 14px;
+}
+
+.slide-cta {
+  background-color: rgba(255, 200, 87, 0.16);
+  color: var(--color-yellow);
+  border: 1.5px solid var(--color-yellow);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.slide-cta:hover {
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(50, 48, 49, 0.65);
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-arrow:hover {
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+  border-color: var(--color-yellow);
+}
+
+.carousel-arrow.prev { left: 18px; }
+.carousel-arrow.next { right: 18px; }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  width: 28px;
+  background-color: var(--color-yellow);
+}
+
+/* =========================================================
+   主要表單下載區與工具列
+   ========================================================= */
+.main-container {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+  flex: 1;
+}
+
+.toolbar-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(8, 76, 97, 0.05);
+}
+
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  border: 1.5px solid var(--color-border);
+  background-color: #FFFFFF;
+  color: var(--color-charcoal);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-tab:hover:not(.active) {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+
+.filter-tab.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.search-box {
+  position: relative;
+  min-width: 260px;
+  flex: 1;
+  max-width: 340px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 8px 14px 8px 36px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--color-charcoal);
+  transition: border-color 0.2s ease;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--color-teal);
+}
+
+/* =========================================================
+   表單分類區塊與表格
+   ========================================================= */
+.form-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 26px;
+  box-shadow: 0 3px 10px rgba(8, 76, 97, 0.06);
+}
+
+.section-banner {
+  background-color: var(--color-teal);
+  color: #FFFFFF;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-banner h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.section-count {
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.forms-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.forms-table thead th {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 2px solid var(--color-teal);
+}
+
+.forms-table thead th.col-file {
+  width: 150px;
+  text-align: center;
+}
+
+.forms-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.2s ease;
+}
+
+.forms-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.forms-table tbody tr:hover {
+  background-color: rgba(23, 126, 137, 0.05);
+}
+
+.forms-table td {
+  padding: 14px 20px;
+  vertical-align: middle;
+}
+
+.cell-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+
+.cell-action {
+  text-align: center;
+}
+
+.btn-file {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: #FFFFFF;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-doc {
+  background-color: var(--color-teal);
+  box-shadow: 0 2px 5px rgba(23, 126, 137, 0.28);
+}
+
+.btn-pdf {
+  background-color: var(--color-red);
+  box-shadow: 0 2px 5px rgba(219, 58, 52, 0.28);
+}
+
+.btn-file:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.empty-dash {
+  color: #9AA7AD;
+  font-weight: 700;
+}
+
+@keyframes rowFlash {
+  0% { background-color: rgba(255, 200, 87, 0.55); }
+  100% { background-color: transparent; }
+}
+
+.row-highlight {
+  animation: rowFlash 2.2s ease-out;
+}
+
+.empty-state {
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #5A676D;
+  font-weight: 500;
+}
+
+/* =========================================================
+   深藍綠雙欄與 3x3 校內單位分機頁尾
+   ========================================================= */
+.site-footer {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-top: 5px solid var(--color-teal);
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 24px 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.footer-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+  letter-spacing: 0.03em;
+}
+
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.contact-list .divider {
+  margin: 0 8px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-email {
+  color: var(--color-yellow);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.footer-email:hover {
+  color: #FFFFFF;
+}
+
+.ext-heading {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+.ext-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ext-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.ext-name {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ext-num {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.ext-card.highlight {
+  border: 1.5px solid var(--color-yellow);
+  background-color: rgba(255, 200, 87, 0.12);
+}
+
+.ext-card.highlight .ext-name,
+.ext-card.highlight .ext-num {
+  color: var(--color-yellow);
+  font-weight: 700;
+}
+
+.footer-bottom {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.back-to-top {
+  color: var(--color-yellow);
+  text-decoration: none;
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+
+.back-to-top:hover {
+  opacity: 0.85;
+}
+
+/* =========================================================
+   彩蛋視窗：投籃機選答案「宿舍樓長三分球問答挑戰賽」
+   ========================================================= */
+.btn-egg-trigger {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.quiz-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(50, 48, 49, 0.82);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.quiz-modal-backdrop.open {
+  display: flex;
+  animation: fadeInModal 0.25s ease;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.quiz-modal-card {
+  background-color: #FFFFFF;
+  width: 100%;
+  max-width: 780px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  border: 2px solid var(--color-teal);
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.quiz-header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal) 100%);
+  color: #FFFFFF;
+  padding: 16px 24px;
+  border-bottom: 4px solid var(--color-yellow);
+}
+
+.quiz-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.quiz-egg-pill {
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.quiz-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(50, 48, 49, 0.35);
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.quiz-close-btn:hover {
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+}
+
+.quiz-title {
+  font-size: 1.32rem;
+  font-weight: 900;
+}
+
+.quiz-subtitle {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.quiz-body,
+.quiz-result-body {
+  padding: 18px 22px 20px;
+  overflow-y: auto;
+}
+
+.quiz-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.quiz-progress-text {
+  color: var(--color-primary);
+}
+
+.quiz-score-pill {
+  background-color: rgba(255, 200, 87, 0.28);
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-yellow);
+  padding: 2px 12px;
+  border-radius: 999px;
+}
+
+.quiz-progress-track {
+  width: 100%;
+  height: 7px;
+  background-color: #E5ECEF;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background-color: var(--color-teal);
+  transition: width 0.35s ease;
+}
+
+/* 1. 題目置頂區 */
+.quiz-question-box {
+  background-color: #F4F8FA;
+  border-left: 5px solid var(--color-primary);
+  border-right: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.quiz-q-tag {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--color-teal);
+  margin-bottom: 3px;
+}
+
+.quiz-q-text {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  line-height: 1.5;
+}
+
+/* 2. 三座投籃框球場區 */
+.court-arena {
+  background: linear-gradient(180deg, #EAF3F6 0%, #DFECEF 68%, #F8E5C2 69%, #F3D59B 100%);
+  border: 2px solid var(--color-border);
+  border-radius: 14px;
+  padding: 14px 12px 12px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.hoops-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.hoop-card {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  padding: 2px;
+}
+
+.hoop-card:hover:not(:disabled),
+.hoop-card.aim-hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* 籃板樣式 */
+.backboard {
+  width: 100%;
+  min-height: 112px;
+  background-color: #FFFFFF;
+  border: 3px solid var(--color-primary);
+  border-radius: 10px;
+  padding: 10px 8px 14px;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(8, 76, 97, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.hoop-card:hover:not(:disabled) .backboard,
+.hoop-card.aim-hover:not(:disabled) .backboard {
+  border-color: var(--color-yellow);
+  box-shadow: 0 0 0 3px rgba(255, 200, 87, 0.55), 0 6px 14px rgba(8, 76, 97, 0.2);
+}
+
+.backboard-square {
+  position: absolute;
+  bottom: 6px;
+  width: 44px;
+  height: 26px;
+  border: 2px solid rgba(219, 58, 52, 0.35);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.hoop-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.hoop-text {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  line-height: 1.38;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* 籃框與籃網 */
+.rim-assembly {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -5px;
+  position: relative;
+  z-index: 3;
+}
+
+.rim-orange {
+  width: 66px;
+  height: 9px;
+  background-color: var(--color-red);
+  border: 1.5px solid #9B221D;
+  border-radius: 999px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.net-mesh {
+  width: 52px;
+  height: 28px;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.9) 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.9) 0 2px, transparent 2px 8px);
+  background-color: rgba(8, 76, 97, 0.12);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.85);
+  transform-origin: top center;
+}
+
+/* 進球與打鐵動畫 */
+@keyframes netSwish {
+  0% { transform: scaleY(1) scaleX(1); }
+  35% { transform: scaleY(1.28) scaleX(0.86); }
+  70% { transform: scaleY(0.92) scaleX(1.06); }
+  100% { transform: scaleY(1) scaleX(1); }
+}
+
+.hoop-card.swish-anim .net-mesh {
+  animation: netSwish 0.45s ease;
+}
+
+@keyframes rimShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.hoop-card.miss-anim .rim-assembly {
+  animation: rimShake 0.35s ease;
+}
+
+/* 答題後籃框正誤高亮 */
+.hoop-card.is-correct-hoop .backboard {
+  background-color: rgba(23, 126, 137, 0.14);
+  border-color: var(--color-teal);
+}
+
+.hoop-card.is-correct-hoop .hoop-letter {
+  background-color: var(--color-teal);
+}
+
+.hoop-card.is-wrong-hoop .backboard {
+  background-color: rgba(219, 58, 52, 0.12);
+  border-color: var(--color-red);
+}
+
+.hoop-card.is-wrong-hoop .hoop-letter {
+  background-color: var(--color-red);
+}
+
+/* 底部發球區與籃球 */
+.ball-launch-zone {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 2px dashed rgba(8, 76, 97, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.launch-hint {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.basketball-wrapper {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 20;
+}
+
+.basketball {
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: grab;
+  filter: drop-shadow(0 5px 8px rgba(50, 48, 49, 0.35));
+  touch-action: none;
+  animation: ballBounceIdle 1.8s ease-in-out infinite;
+}
+
+.basketball.is-grabbed,
+.basketball.is-flying {
+  animation: none;
+  cursor: grabbing;
+}
+
+@keyframes ballBounceIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* 答案解析區 */
+.quiz-feedback {
+  padding: 11px 15px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.quiz-feedback.is-correct {
+  background-color: rgba(23, 126, 137, 0.1);
+  border: 1px solid var(--color-teal);
+}
+
+.quiz-feedback.is-wrong {
+  background-color: rgba(219, 58, 52, 0.08);
+  border: 1px solid var(--color-red);
+}
+
+.quiz-feedback-title {
+  font-weight: 900;
+  margin-bottom: 3px;
+  color: var(--color-charcoal);
+}
+
+.quiz-feedback-desc {
+  color: #3D464B;
+  line-height: 1.5;
+}
+
+.quiz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.quiz-skip-pdf {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-red);
+  text-decoration: underline;
+}
+
+.quiz-next-btn {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: auto;
+  transition: background-color 0.2s ease;
+}
+
+.quiz-next-btn:hover {
+  background-color: var(--color-teal);
+}
+
+/* 結算畫面 */
+.quiz-result-body {
+  text-align: center;
+  padding: 28px 24px;
+}
+
+.result-medal {
+  font-size: 3.4rem;
+  margin-bottom: 8px;
+}
+
+.result-rank {
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.result-score {
+  display: inline-block;
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+  font-size: 1.02rem;
+  font-weight: 900;
+  padding: 5px 18px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.result-comment {
+  font-size: 0.95rem;
+  color: #49545A;
+  max-width: 480px;
+  margin: 0 auto 22px;
+  line-height: 1.6;
+}
+
+.result-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quiz-retry-btn {
+  background-color: #FFFFFF;
+  color: var(--color-charcoal);
+  border: 1.5px solid var(--color-border);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quiz-retry-btn:hover {
+  border-color: var(--color-primary);
+}
+
+.quiz-final-pdf-btn {
+  background-color: var(--color-red);
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(219, 58, 52, 0.32);
+}
+
+.quiz-final-pdf-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* =========================================================
+   右下角下載通知 Toast
+   ========================================================= */
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background-color: var(--color-charcoal);
+  color: #FFFFFF;
+  border-left: 4px solid var(--color-yellow);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   網站專屬彩蛋游標：CYUT 宿舍小房子游標
+   ========================================================= */
+html,
+body {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 3 L2 15 H6 V28 H26 V15 H30 Z' fill='%23FFC857' stroke='%23084C61' stroke-width='2.2' stroke-linejoin='round'/><path d='M16 2 L1 15 H6 L16 6.5 L26 15 H31 Z' fill='%23084C61'/><rect x='13' y='19' width='6' height='9' rx='1' fill='%23DB3A34'/><circle cx='17.5' cy='23.5' r='0.9' fill='%23FFFFFF'/></svg>") 16 4, auto;
+}
+
+a,
+button,
+[role="button"],
+.lang-btn,
+.filter-tab,
+.btn-file,
+.carousel-arrow,
+.carousel-dot,
+.hoop-card {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 5 L3 16 H7 V29 H25 V16 H29 Z' fill='%23FFC857' stroke='%23084C61' stroke-width='2.2' stroke-linejoin='round'/><path d='M16 4 L2 16 H7 L16 8.2 L25 16 H30 Z' fill='%23DB3A34'/><rect x='13' y='20' width='6' height='9' rx='1' fill='%23084C61'/><path d='M23 3.5 C23 2.2 24.8 2.2 24.8 3.5 C24.8 2.2 26.6 2.2 26.6 3.5 C26.6 5.2 24.8 6.5 24.8 6.5 C24.8 6.5 23 5.2 23 3.5 Z' fill='%23DB3A34'/></svg>") 16 5, pointer !important;
+}
+
+/* =========================================================
+   RWD 響應式斷點
+   ========================================================= */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-carousel {
+    height: 310px;
+  }
+
+  .slide-content {
+    padding: 0 50px 46px;
+  }
+
+  .slide-title {
+    font-size: 1.35rem;
+  }
+
+  .slide-desc {
+    font-size: 0.88rem;
+  }
+
+  .carousel-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
+  }
+
+  .carousel-arrow.prev { left: 10px; }
+  .carousel-arrow.next { right: 10px; }
+
+  .hoops-row {
+    gap: 6px;
+  }
+
+  .backboard {
+    min-height: 102px;
+    padding: 8px 4px 12px;
+  }
+
+  .hoop-text {
+    font-size: 0.76rem;
+  }
+
+  .rim-orange {
+    width: 50px;
+  }
+
+  .net-mesh {
+    width: 40px;
+    height: 22px;
+  }
+
+  .forms-table thead {
+    display: none;
+  }
+
+  .forms-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .forms-table td.cell-name {
+    width: 100%;
+    padding: 0;
+    font-weight: 700;
+  }
+
+  .forms-table td.cell-action {
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .forms-table td.cell-action::before {
+    content: attr(data-label) "：";
+    font-size: 0.82rem;
+    color: #5A676D;
+    font-weight: 700;
+  }
+
+  .ext-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

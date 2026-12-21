@@ -1,0 +1,984 @@
+/* =========================================================
+   朝陽科技大學 住宿服務組 - 接駁車班次時間
+   Coolors 五色規範：
+   #084C61 (深海藍) | #177E89 (藍綠色) | #DB3A34 (亮紅色)
+   #FFC857 (暖黃色) | #323031 (深炭灰)
+   ========================================================= */
+
+:root {
+  --c-deep-teal: #084C61;
+  --c-teal: #177E89;
+  --c-red: #DB3A34;
+  --c-yellow: #FFC857;
+  --c-charcoal: #323031;
+  --c-bg: #F4F7F8;
+  --c-white: #FFFFFF;
+  --c-border: #DCE4E7;
+  --shadow-sm: 0 2px 8px rgba(8, 76, 97, 0.08);
+  --shadow-md: 0 8px 24px rgba(8, 76, 97, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Noto Sans TC", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--c-charcoal);
+  background-color: var(--c-bg);
+}
+
+body {
+  line-height: 1.65;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 3 L2 15 H6 V28 H26 V15 H30 Z' fill='%23FFC857' stroke='%23084C61' stroke-width='2.2' stroke-linejoin='round'/><path d='M16 2 L1 15 H6 L16 6.5 L26 15 H31 Z' fill='%23084C61'/><rect x='13' y='19' width='6' height='9' rx='1' fill='%23DB3A34'/><circle cx='17.5' cy='23.5' r='0.9' fill='%23FFFFFF'/></svg>") 16 4, auto;
+}
+
+a,
+button,
+[role="button"],
+.lang-btn,
+.pill-btn,
+.nav-tab,
+.norikae-right,
+.carousel-arrow,
+.carousel-dot,
+.photo-card img,
+.step-card img,
+.bus281-img,
+.lightbox-close,
+.back-top-btn {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 5 L3 16 H7 V29 H25 V16 H29 Z' fill='%23FFC857' stroke='%23084C61' stroke-width='2.2' stroke-linejoin='round'/><path d='M16 4 L2 16 H7 L16 8.2 L25 16 H30 Z' fill='%23DB3A34'/><rect x='13' y='20' width='6' height='9' rx='1' fill='%23084C61'/><path d='M23 3.5 C23 2.2 24.8 2.2 24.8 3.5 C24.8 2.2 26.6 2.2 26.6 3.5 C26.6 5.2 24.8 6.5 24.8 6.5 C24.8 6.5 23 5.2 23 3.5 Z' fill='%23DB3A34'/></svg>") 16 5, pointer !important;
+}
+
+/* ==================== 1. 頂部公告跑馬燈 ==================== */
+.marquee-bar {
+  background-color: var(--c-deep-teal);
+  color: var(--c-white);
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border-bottom: 2px solid var(--c-yellow);
+  position: relative;
+  z-index: 60;
+  font-size: 0.9rem;
+}
+
+.marquee-badge {
+  background-color: var(--c-yellow);
+  color: var(--c-charcoal);
+  font-weight: 900;
+  padding: 0 14px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport.paused .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 48px;
+  font-weight: 500;
+}
+
+.marquee-item .hl {
+  color: var(--c-yellow);
+  font-weight: 700;
+  margin: 0 4px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==================== 2. 頁首與單一語言切換列 ==================== */
+.top-header {
+  background: linear-gradient(135deg, var(--c-deep-teal) 0%, #0B5E77 100%);
+  color: var(--c-white);
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.header-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-area {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-unit {
+  display: inline-block;
+  background-color: rgba(255, 200, 87, 0.18);
+  color: var(--c-yellow);
+  border: 1px solid rgba(255, 200, 87, 0.45);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.brand-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.brand-sub {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lang-switcher {
+  display: inline-flex;
+  background-color: var(--c-charcoal);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  gap: 4px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: var(--c-white);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.lang-btn.active {
+  background-color: var(--c-yellow);
+  color: var(--c-charcoal);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* ==================== 3. 頂部可翻頁輪播橫幅 ==================== */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  background-color: var(--c-charcoal);
+  user-select: none;
+}
+
+.carousel-slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: brightness(0.76);
+}
+
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 76, 97, 0.88) 0%, rgba(8, 76, 97, 0.25) 55%, rgba(0, 0, 0, 0.15) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 36px 24px;
+}
+
+.slide-caption {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  color: var(--c-white);
+}
+
+.slide-tag {
+  display: inline-block;
+  background-color: var(--c-red);
+  color: var(--c-white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.slide-caption h2 {
+  font-size: 1.65rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.slide-caption p {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 680px;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(50, 48, 49, 0.72);
+  color: var(--c-white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.carousel-arrow:hover {
+  background-color: var(--c-yellow);
+  color: var(--c-charcoal);
+}
+
+.carousel-arrow.prev {
+  left: 16px;
+}
+
+.carousel-arrow.next {
+  right: 16px;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.45);
+  transition: all 0.25s ease;
+}
+
+.carousel-dot.active {
+  width: 28px;
+  background-color: var(--c-yellow);
+}
+
+/* ==================== 4. 輪播下方吸頂分頁導覽列 ==================== */
+.tab-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--c-white);
+  border-bottom: 2px solid var(--c-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 12px;
+}
+
+.tab-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab {
+  text-decoration: none;
+  color: var(--c-charcoal);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 20px;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.nav-tab:hover {
+  color: var(--c-teal);
+  background-color: rgba(23, 126, 137, 0.05);
+}
+
+.nav-tab.active {
+  color: var(--c-deep-teal);
+  border-bottom-color: var(--c-teal);
+  background-color: rgba(23, 126, 137, 0.08);
+}
+
+/* ==================== 5. 主內容容器與共用區塊標題 ==================== */
+.main-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.section-card {
+  background-color: var(--c-white);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--c-border);
+  scroll-margin-top: 64px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--c-bg);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--c-deep-teal);
+}
+
+.section-title::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 24px;
+  border-radius: 4px;
+  background-color: var(--c-teal);
+}
+
+/* ==================== 6. 日式乘換案內風格時刻表 ==================== */
+.schedule-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background-color: #EDF3F5;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.control-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  border: 1.5px solid var(--c-teal);
+  background-color: var(--c-white);
+  color: var(--c-deep-teal);
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.pill-btn:hover {
+  background-color: rgba(23, 126, 137, 0.1);
+}
+
+.pill-btn.active {
+  background-color: var(--c-teal);
+  color: var(--c-white);
+}
+
+.pill-btn.holiday.active {
+  background-color: var(--c-red);
+  border-color: var(--c-red);
+  color: var(--c-white);
+}
+
+.route-banner {
+  background-color: var(--c-deep-teal);
+  color: var(--c-white);
+  padding: 12px 18px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.route-banner .day-badge {
+  background-color: var(--c-yellow);
+  color: var(--c-charcoal);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.norikae-list {
+  border: 1px solid var(--c-border);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  overflow: hidden;
+}
+
+.norikae-row {
+  display: flex;
+  align-items: stretch;
+  background-color: var(--c-white);
+  border-bottom: 1px solid var(--c-border);
+  transition: background-color 0.15s;
+}
+
+.norikae-row:last-child {
+  border-bottom: none;
+}
+
+.norikae-row:hover {
+  background-color: #F8FBFC;
+}
+
+.norikae-main {
+  flex: 1;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vertical-badge {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  border: 1.5px solid var(--c-teal);
+  color: var(--c-teal);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 5px 3px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+.vertical-badge.last-bus {
+  border-color: var(--c-red);
+  color: var(--c-red);
+  background-color: rgba(219, 58, 52, 0.06);
+}
+
+.norikae-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.time-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--c-charcoal);
+}
+
+.time-line .arrow {
+  color: var(--c-teal);
+  font-weight: 700;
+}
+
+.time-line .duration {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #5C6B73;
+}
+
+.route-sub {
+  font-size: 0.9rem;
+  color: var(--c-deep-teal);
+  font-weight: 700;
+}
+
+.fare-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: #555;
+}
+
+.fare-price {
+  font-weight: 900;
+  color: var(--c-charcoal);
+  font-size: 0.95rem;
+}
+
+.norikae-right {
+  width: 96px;
+  background-color: #F4F7F8;
+  border-left: 1px solid var(--c-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s;
+}
+
+.norikae-right:hover {
+  background-color: #E6EFF2;
+}
+
+.transfer-txt {
+  font-size: 0.78rem;
+  color: #555;
+  line-height: 1.3;
+}
+
+.detail-link {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--c-teal);
+}
+
+.norikae-drawer {
+  display: none;
+  background-color: #FFFDF5;
+  border-bottom: 1px solid var(--c-border);
+  padding: 12px 18px;
+  font-size: 0.88rem;
+  color: var(--c-charcoal);
+  border-left: 4px solid var(--c-yellow);
+}
+
+.norikae-drawer.open {
+  display: block;
+}
+
+/* ==================== 7. 重要公告區塊 ==================== */
+.notice-highlight {
+  background-color: #FFF9E6;
+  border: 2px solid var(--c-yellow);
+  border-left: 8px solid var(--c-red);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.notice-highlight h3 {
+  color: var(--c-red);
+  font-size: 1.12rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.notice-highlight .account-tag {
+  display: inline-block;
+  background-color: var(--c-red);
+  color: var(--c-white);
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 0 3px;
+}
+
+.vacation-box {
+  background-color: #F0F6F8;
+  border-left: 5px solid var(--c-teal);
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 0.94rem;
+}
+
+/* ==================== 8. 乘車地圖與實景圖文 ==================== */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.photo-card {
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #FAFBFB;
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.photo-card img:hover {
+  transform: scale(1.02);
+}
+
+.photo-card-body {
+  padding: 14px 16px;
+  font-size: 0.92rem;
+}
+
+.photo-card-body h4 {
+  color: var(--c-deep-teal);
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+/* ==================== 9. 售票資訊與自動化繳費機三步驟 ==================== */
+.ticket-rules {
+  background-color: #F7FAFB;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.price-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.price-pill {
+  background-color: var(--c-deep-teal);
+  color: var(--c-white);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.price-pill.accent {
+  background-color: var(--c-yellow);
+  color: var(--c-charcoal);
+}
+
+.rule-list {
+  padding-left: 20px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.94rem;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.step-card {
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--c-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.step-header {
+  background-color: var(--c-teal);
+  color: var(--c-white);
+  padding: 10px 14px;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.step-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.step-body {
+  padding: 14px;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+/* ==================== 10. 台中公車 281 延區塊 ==================== */
+.bus281-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  align-items: center;
+}
+
+.bus281-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--c-border);
+}
+
+.bus281-info h3 {
+  color: var(--c-deep-teal);
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.bus281-times {
+  background-color: #F4F7F8;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  border-left: 4px solid var(--c-yellow);
+}
+
+/* ==================== 11. 深海藍雙欄頁尾 (Footer) ==================== */
+.site-footer {
+  background-color: var(--c-deep-teal);
+  color: var(--c-white);
+  padding: 44px 20px 28px;
+  border-top: 4px solid var(--c-teal);
+}
+
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 36px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.footer-col-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+.footer-contact p {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+}
+
+.footer-contact a {
+  color: var(--c-yellow);
+  text-decoration: underline;
+}
+
+.ext-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ext-card {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+.ext-card span:last-child {
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ext-card.highlight {
+  background-color: rgba(23, 126, 137, 0.45);
+  border: 1.5px solid var(--c-yellow);
+}
+
+.ext-card.highlight span:first-child,
+.ext-card.highlight span:last-child {
+  color: var(--c-yellow);
+  font-weight: 800;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.back-top-btn {
+  background: transparent;
+  border: none;
+  color: var(--c-yellow);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 4px 8px;
+  transition: opacity 0.2s;
+}
+
+.back-top-btn:hover {
+  opacity: 0.8;
+}
+
+/* ==================== 12. 圖片燈箱 (Lightbox) ==================== */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.86);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 86vh;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 26px;
+  background-color: var(--c-yellow);
+  color: var(--c-charcoal);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+/* ==================== 13. 響應式斷點 (RWD) ==================== */
+@media (max-width: 860px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ext-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-carousel {
+    height: 290px;
+  }
+
+  .slide-caption h2 {
+    font-size: 1.25rem;
+  }
+
+  .brand-title {
+    font-size: 1.2rem;
+  }
+
+  .ext-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .norikae-right {
+    width: 78px;
+  }
+}

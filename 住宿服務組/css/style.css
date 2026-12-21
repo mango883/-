@@ -1,0 +1,58 @@
+ /* 內嵌關鍵版面保護樣式：確保單檔預覽時輪播、手風琴選單與響應式容器不跑版 */
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { background-color: #F3F6F7; color: #323031; font-family: "Noto Sans TC", "DM Sans", sans-serif; line-height: 1.75; overflow-x: hidden; }
+    .hero-carousel { position: relative; width: 100%; height: 520px; overflow: hidden; background-color: #084C61; }
+    @media (max-width: 768px) {
+      .hero-carousel { height: 250px; }
+      .hero-idle-badge { display: none; }
+    }
+    @media (min-width: 480px) and (max-width: 768px) {
+      .hero-carousel { height: 300px; }
+    }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.7s ease-in-out, visibility 0.7s ease-in-out; }
+    .hero-slide.is-active { opacity: 1; visibility: visible; z-index: 1; }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1); transition: transform 6s ease-out; }
+    .hero-slide.is-active img { transform: scale(1.04); }
+    .hero-idle-badge { position: absolute; bottom: 20px; left: 24px; z-index: 10; background: rgba(8, 76, 97, 0.85); backdrop-filter: blur(8px); color: #FFFFFF; border-left: 4px solid #FFC857; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none; }
+    .hero-hover-overlay { position: absolute; inset: 0; z-index: 15; background: linear-gradient(90deg, rgba(8, 76, 97, 0.92) 0%, rgba(8, 76, 97, 0.80) 48%, rgba(8, 76, 97, 0.32) 100%); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: opacity 0.38s ease, visibility 0.38s ease; display: flex; align-items: center; }
+    .hero-hover-card { transform: translateY(16px); opacity: 0; transition: transform 0.42s ease, opacity 0.38s ease; }
+    .hero-carousel:hover .hero-hover-overlay, .hero-carousel:focus-within .hero-hover-overlay, .hero-carousel.is-overlay-open .hero-hover-overlay { opacity: 1; visibility: visible; }
+    .hero-carousel:hover .hero-hover-card, .hero-carousel:focus-within .hero-hover-card, .hero-carousel.is-overlay-open .hero-hover-card { transform: translateY(0); opacity: 1; }
+    .hero-carousel:hover .hero-idle-badge, .hero-carousel:focus-within .hero-idle-badge, .hero-carousel.is-overlay-open .hero-idle-badge { opacity: 0; transform: translateY(6px); }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ""; position: absolute; bottom: 0; left: 10px; right: 10px; height: 3px; background-color: #177E89; transform: scaleX(0); transition: transform 0.25s ease; border-radius: 2px; }
+    .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+    .accordion-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .accordion-panel.is-open { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron { transform: rotate(180deg); }
+    @media (max-width: 1023px) {
+      .mobile-nav-shell { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+      .mobile-nav-shell.is-expanded { grid-template-rows: 1fr; }
+      .mobile-nav-shell-inner { overflow: hidden; }
+    }
+    @media (min-width: 1024px) {
+      .mobile-nav-shell { display: block; }
+    }
+
+    html,
+body {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 3 L2 15 H6 V28 H26 V15 H30 Z' fill='%23FFC857' stroke='%23084C61' stroke-width='2.2' stroke-linejoin='round'/><path d='M16 2 L1 15 H6 L16 6.5 L26 15 H31 Z' fill='%23084C61'/><rect x='13' y='19' width='6' height='9' rx='1' fill='%23DB3A34'/><circle cx='17.5' cy='23.5' r='0.9' fill='%23FFFFFF'/></svg>") 16 4, auto;
+}
+
+/* 預設游標：暖黃紙飛機 */
+html,
+body {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><path d='M2 2 L27 11 L16 16 L11 27 Z' fill='%23FFC857' stroke='%23084C61' stroke-width='2' stroke-linejoin='round'/><path d='M2 2 L16 16 L27 11' fill='none' stroke='%23084C61' stroke-width='1.8'/></svg>") 2 2, auto;
+}
+
+/* 可點擊元素：深青紙飛機＋磚紅推進點 */
+a,
+button,
+[role="button"],
+.nav-link,
+.accordion-trigger,
+input[type="submit"],
+select {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M2 2 L27 11 L16 16 L11 27 Z' fill='%23177E89' stroke='%23084C61' stroke-width='2' stroke-linejoin='round'/><circle cx='23' cy='23' r='2.2' fill='%23DB3A34'/><circle cx='27' cy='27' r='1.5' fill='%23FFC857'/></svg>") 2 2, pointer;
+}

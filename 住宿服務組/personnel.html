@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>朝陽科技大學 住宿服務組 - 人員介紹</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- 對應 css 資料夾內的 style.css -->
+  <link rel="stylesheet" href="css/personnel.css" />
+  <style>
+    /* 小遊戲卡片連結樣式 */
+    .game-title-link {
+      color: #0f766e;
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+    .game-title-link:hover {
+      color: #0284c7;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. 頂部深海藍導覽列 (同參考圖風格) ==================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <!-- 左側 Logo + 標題 -->
+      <div class="brand-area">
+        <div class="brand-logo">CYUT</div>
+        <div class="brand-text">
+          <span class="brand-unit" id="brandUnit">朝陽科技大學 學生事務處 住宿服務組</span>
+          <h1 class="brand-title" id="brandTitle">住宿服務－人員介紹</h1>
+        </div>
+      </div>
+
+      <!-- 右側頁面標籤 + 語言切換膠囊 -->
+      <div class="header-right">
+        <div class="page-pill">
+          <span class="pill-dot"></span>
+          <span id="pagePillText">人員介紹</span>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" data-lang="zh" onclick="setLanguage('zh')">繁體中文</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+          <button class="lang-btn" data-lang="vi" onclick="setLanguage('vi')">Tiếng Việt</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. 上方雙欄橫幅（左邊文字 ＋ 右邊圖片） ==================== -->
+  <section class="hero-banner">
+    <div class="hero-grid">
+      <!-- 左邊：標題文字區 -->
+      <div class="hero-panel text-panel">
+        <div class="panel-text-content">
+          <span class="hero-tag" id="heroTag">住宿服務團隊</span>
+          <h2 id="heroTitle">住宿服務組人員與聯絡窗口</h2>
+          <p id="heroDesc">提供第一宿舍與第二宿舍床位申請、生活輔導、設施設備維護等服務。</p>
+          <a href="#staffSection" class="hero-btn" id="heroBtn">前往查看人員介紹 ↓</a>
+        </div>
+      </div>
+
+      <!-- 右邊：橫幅照片（滑鼠點擊可切換另一張圖） -->
+      <div class="hero-panel clickable-panel" onclick="toggleBannerImage()" title="點擊可切換圖片">
+        <img id="bannerImg" src="img/Yay_1.jpg" alt="住宿服務組團隊" class="panel-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 主內容區：人員介紹卡片 ==================== -->
+  <main class="main-container" id="staffSection">
+    <div id="cardsContainer" class="cards-container"></div>
+    <nav id="pagination" class="pagination" aria-label="分頁導覽"></nav>
+  </main>
+
+  <!-- ==================== 4. 深海藍雙欄頁尾 ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-contact">
+          <h3 class="footer-col-title" id="footerUnitTitle">朝陽科技大學 ｜ 學生事務處住宿服務組</h3>
+          <p id="footerAddr">地址：413310 台中市霧峰區吉峰東路 168 號</p>
+          <p id="footerTel">電話：886-4-2332-3000 &nbsp;｜&nbsp; 傳真：886-4-2374-2305</p>
+          <p id="footerExt">住宿服務組：分機 5087</p>
+          <p><span id="footerEmailLabel">電子信箱：</span><a href="mailto:stafof@cyut.edu.tw">stafof@cyut.edu.tw</a></p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" id="footerExtGridTitle">校內單位分機</h3>
+          <div class="ext-grid">
+            <div class="ext-card"><span>學生事務處</span><span>5002</span></div>
+            <div class="ext-card"><span>生活輔導組</span><span>5012</span></div>
+            <div class="ext-card"><span>課外活動組</span><span>5022</span></div>
+            <div class="ext-card"><span>衛生保健組</span><span>5032</span></div>
+            <div class="ext-card"><span>服務學習組</span><span>5042</span></div>
+            <div class="ext-card"><span>學生發展中心</span><span>5056</span></div>
+            <div class="ext-card highlight"><span>住宿服務組</span><span>5087</span></div>
+            <div class="ext-card"><span>校安暨軍訓室</span><span>3043</span></div>
+            <div class="ext-card"><span>體育室</span><span>3059</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footerCopyright">© 朝陽科技大學 學生事務處住宿服務組</span>
+        <button class="back-top-btn" id="backTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">回到頁面頂端 ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 5. 互動腳本 ==================== -->
+  <script>
+    // 點擊切換橫幅圖片（可自行修改兩張圖片的路徑）
+    const bannerImages = [
+      "img/Yay_1.jpg",
+      "img/Yay_2.jpg"
+    ];
+    let currentBannerIdx = 0;
+
+    function toggleBannerImage() {
+      currentBannerIdx = (currentBannerIdx + 1) % bannerImages.length;
+      const imgEl = document.getElementById("bannerImg");
+      imgEl.style.opacity = "0.6";
+      setTimeout(() => {
+        imgEl.src = bannerImages[currentBannerIdx];
+        imgEl.style.opacity = "1";
+        const hintEl = document.getElementById("clickHint");
+        if (hintEl) {
+          hintEl.textContent = `點擊圖片切換 (${currentBannerIdx + 1}/${bannerImages.length})`;
+        }
+      }, 150);
+    }
+
+    // 三語切換文字
+    const i18n = {
+      zh: {
+        brandUnit: "朝陽科技大學 學生事務處 住宿服務組",
+        brandTitle: "住宿服務－人員介紹",
+        pagePillText: "人員介紹",
+        heroTag: "住宿服務團隊",
+        heroTitle: "住宿服務組人員與聯絡窗口",
+        heroDesc: "提供第一宿舍與第二宿舍床位申請、生活輔導、設施設備維護等服務（點擊背景可切換圖片）。",
+        heroBtn: "前往查看人員介紹 ↓",
+        footerUnitTitle: "朝陽科技大學 ｜ 學生事務處住宿服務組",
+        footerAddr: "地址：413310 台中市霧峰區吉峰東路 168 號",
+        footerTel: "電話：886-4-2332-3000 ｜ 傳真：886-4-2374-2305",
+        footerExt: "住宿服務組：分機 5087",
+        footerEmailLabel: "電子信箱：",
+        footerExtGridTitle: "校內單位分機",
+        footerCopyright: "© 朝陽科技大學 學生事務處住宿服務組",
+        backTopBtn: "回到頁面頂端 ↑"
+      },
+      en: {
+        brandUnit: "CYUT Office of Student Affairs ｜ Housing Services Section",
+        brandTitle: "Housing Services - Staff Directory",
+        pagePillText: "Staff",
+        heroTag: "Housing Team",
+        heroTitle: "Housing Services Staff & Contacts",
+        heroDesc: "Providing bed applications, student counseling, and facility maintenance for Dorm I & II (click image to switch).",
+        heroBtn: "View Staff Directory ↓",
+        footerUnitTitle: "CYUT ｜ Housing Services Section, Office of Student Affairs",
+        footerAddr: "Address: No. 168, Jifeng E. Rd., Wufeng Dist., Taichung City 413310",
+        footerTel: "Tel: 886-4-2332-3000 ｜ Fax: 886-4-2374-2305",
+        footerExt: "Housing Services Section: Ext. 5087",
+        footerEmailLabel: "Email: ",
+        footerExtGridTitle: "Campus Extensions",
+        footerCopyright: "© CYUT Housing Services Section",
+        backTopBtn: "Back to Top ↑"
+      },
+      vi: {
+        brandUnit: "Đại học KHKT Triều Dương ｜ Ban Dịch vụ Ký túc xá",
+        brandTitle: "Dịch vụ KTX - Giới thiệu nhân sự",
+        pagePillText: "Nhân sự",
+        heroTag: "Đội ngũ KTX",
+        heroTitle: "Nhân sự & Liên hệ Ban Dịch vụ KTX",
+        heroDesc: "Hỗ trợ đăng ký phòng, tư vấn đời sống và bảo trì cơ sở vật chất KTX số 1 & 2 (nhấn vào ảnh để đổi ảnh).",
+        heroBtn: "Xem danh sách nhân sự ↓",
+        footerUnitTitle: "Đại học KHKT Triều Dương ｜ Ban Dịch vụ Ký túc xá",
+        footerAddr: "Địa chỉ: Số 168, đường Jifeng Đông, khu Vụ Phong, TP. Đài Trung 413310",
+        footerTel: "Điện thoại: 886-4-2332-3000 ｜ Fax: 886-4-2374-2305",
+        footerExt: "Ban Dịch vụ Ký túc xá: Máy lẻ 5087",
+        footerEmailLabel: "Email: ",
+        footerExtGridTitle: "Số máy lẻ các đơn vị",
+        footerCopyright: "© Ban Dịch vụ Ký túc xá ĐH Triều Dương",
+        backTopBtn: "Lên đầu trang ↑"
+      }
+    };
+
+    function setLanguage(lang) {
+      const t = i18n[lang];
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      Object.keys(t).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t[id];
+      });
+    }
+
+    // 專屬可愛色系主題
+    const cuteThemes = [
+      { bg: "#e0f2fe", border: "#7dd3fc", accent: "#0284c7", hair: "#1e293b", shirt: "#ffffff" },
+      { bg: "#e6f6f5", border: "#8cd5cf", accent: "#0f766e", hair: "#334155", shirt: "#f1f5f9" },
+      { bg: "#fce7f3", border: "#f9a8d4", accent: "#db2777", hair: "#3f2e3e", shirt: "#ffffff" },
+      { bg: "#fef3c7", border: "#fcd34d", accent: "#d97706", hair: "#4a3525", shirt: "#f8fafc" }
+    ];
+
+    function createCuteAvatarSVG(themeIndex, isFemale = true, hasGlasses = false) {
+      const t = cuteThemes[themeIndex % cuteThemes.length];
+      return `
+        <svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+          <path d="M35 210 C35 162, 165 162, 165 210 Z" fill="${t.shirt}" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="86" y="132" width="28" height="34" rx="12" fill="#fbd3b6"/>
+          ${isFemale ? `<path d="M48 95 C42 155, 50 185, 65 190 L135 190 C150 185, 158 155, 152 95 Z" fill="${t.hair}"/>` : ''}
+          <rect x="58" y="54" width="84" height="92" rx="42" fill="#fde0c8"/>
+          <ellipse cx="73" cy="112" rx="8" ry="4.5" fill="#fda4af" opacity="0.65"/>
+          <ellipse cx="127" cy="112" rx="8" ry="4.5" fill="#fda4af" opacity="0.65"/>
+          <circle cx="80" cy="98" r="5" fill="#1e293b"/>
+          <circle cx="120" cy="98" r="5" fill="#1e293b"/>
+          <circle cx="81.5" cy="96.5" r="1.8" fill="#ffffff"/>
+          <circle cx="121.5" cy="96.5" r="1.8" fill="#ffffff"/>
+          ${hasGlasses ? `
+            <circle cx="80" cy="98" r="13" fill="none" stroke="#475467" stroke-width="2.5"/>
+            <circle cx="120" cy="98" r="13" fill="none" stroke="#475467" stroke-width="2.5"/>
+            <line x1="93" y1="98" x2="107" y2="98" stroke="#475467" stroke-width="2.5"/>
+          ` : ''}
+          <path d="M91 118 Q100 127 109 118" fill="none" stroke="#be123c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M56 88 C56 42, 144 42, 144 88 C130 68, 110 74, 100 66 C88 76, 70 68, 56 88 Z" fill="${t.hair}"/>
+        </svg>
+      `;
+    }
+
+    // 小遊戲專屬轉盤 SVG 插圖
+    function createGameCoverSVG() {
+      return `
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+          <rect width="200" height="200" fill="#fff7ed"/>
+          <!-- 轉盤陰影 -->
+          <circle cx="100" cy="108" r="68" fill="#fed7aa" opacity="0.5"/>
+          <!-- 轉盤外框 -->
+          <circle cx="100" cy="102" r="66" fill="#ea580c" stroke="#9a3412" stroke-width="3"/>
+          <!-- 轉盤扇形 -->
+          <path d="M100 102 L100 42 A60 60 0 0 1 152 72 Z" fill="#fdba74"/>
+          <path d="M100 102 L152 72 A60 60 0 0 1 152 132 Z" fill="#a7f3d0"/>
+          <path d="M100 102 L152 132 A60 60 0 0 1 100 162 Z" fill="#fde68a"/>
+          <path d="M100 102 L100 162 A60 60 0 0 1 48 132 Z" fill="#fbcfe8"/>
+          <path d="M100 102 L48 132 A60 60 0 0 1 48 72 Z" fill="#bae6fd"/>
+          <path d="M100 102 L48 72 A60 60 0 0 1 100 42 Z" fill="#fef3c7"/>
+          <!-- 中心按鈕 -->
+          <circle cx="100" cy="102" r="18" fill="#ffffff" stroke="#ea580c" stroke-width="4"/>
+          <text x="100" y="107" font-size="12" font-weight="bold" fill="#9a3412" text-anchor="middle" font-family="sans-serif">GO!</text>
+          <!-- 上方指針 -->
+          <polygon points="100,48 90,26 110,26" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+          <!-- 裝飾星星 -->
+          <circle cx="30" cy="38" r="4" fill="#fbbf24"/>
+          <circle cx="170" cy="42" r="5" fill="#f472b6"/>
+          <circle cx="34" cy="168" r="4.5" fill="#34d399"/>
+          <circle cx="168" cy="164" r="4" fill="#60a5fa"/>
+        </svg>
+      `;
+    }
+
+    const staffData = [
+      {
+        name: "林寶秀",
+        role: "主任｜住宿服務組",
+        duties: "一、承學務長指示辦理交辦事項。二、宿舍全般業務綜整督導及工作協調。",
+        phone: "04-23323000",
+        ext: "#5081",
+        email: "t2020059@cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "img/teacher_1.png",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "陳慧菁",
+        role: "助理專員｜住宿服務組",
+        duties: "一、輔導與推展校外租屋服務委員會及績優獎學金申請。二、推展賃居培訓相關業務。三、校外賃居生處所調查及基本資料建立。四、辦理校外賃居生各項活動。五、辦理住宿生意見交流會。六、住宿獎學金經費編列、管控與結報彙整。七、校外弱勢學生租金補助業務。八、財產登記、清點、保管。九、公共區域清潔、設備維護、受證暨管理及服務學習工作分配。十、冷氣設備管理維護、電費計算、儲值卡退費作業。十一、弱勢助學補助兼住宿費之申請與退費。十二、住宿服務組綜合業務統籌。十三、住宿生生活輔導服務及緊急事故處置（含輔導輪值）。十四、臨時交辦事項。",
+        phone: "04-23323000",
+        ext: "#5082",
+        email: "itisap@cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "img/teacher_2.png",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "陳竹莉",
+        role: "助理專員｜住宿服務組",
+        duties: "一、宿舍年度維修編列及執行、第一宿舍各項設施修繕申請作業、設施維護經費編列及執行。二、第一宿舍住宿生生活自治會輔導與推展。三、第一宿舍金融收費暨退宿保證金退費作業。四、點名系統統計與金與學生家長聯繫。五、籃球場維護、重型宿舍門窗海報廢調查作業。六、住宿生生活輔導及緊急事故處置（含輔導輪值）。七、臨時交辦事項。",
+        phone: "04-23323000",
+        ext: "#5084",
+        email: "t5191251@cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "img/teacher_3.png",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "郭紘睿",
+        role: "助理專員｜住宿服務組",
+        duties: "一、彙整組務會議資料。二、會議資料撰寫彙整。三、一宿門禁、電梯、消防設備事項。四、床位申請編排（一宿）。五、宿舍候補（一宿）。六、住宿生基本資料維護（一宿）。七、防災演練及建築安全維護（一宿）（主、學輔）。八、特教生及境外生住宿服務、輔導及協調聯繫事宜。九、深耕計畫。十、端午節慶祝（6月）（特色）。十一、住宿生生活輔導服務及緊急事故處置（含輔導輪值）。十二、臨時交辦事項。",
+        phone: "04-23323000",
+        ext: "#5085",
+        email: "t5215199@gm.cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "img/teacher_4.png",
+        isFemale: false,
+        hasGlasses: false
+      },
+      {
+        name: "陳俐彤",
+        role: "助理專員｜住宿服務組",
+        duties: "一、宿舍年度維修編列及執行。二、校務資料庫。三、一宿各項設施修繕申請作業。四、設施維護經費編列及執行。五、第一宿舍金融驗收。六、第一宿舍住宿保證金退費作業。七、住宿生生活自治會輔導與推展（一宿）。八、微型實驗。九、宿舍生活適應（10月）（學輔）。十、舒壓遊憩（3月）（校）。十一、信件收發。十二、公文登記桌。十三、住宿生生活輔導服務及緊急事故處置（含值班）。十四、臨時交辦事項。",
+        phone: "04-23323000",
+        ext: "#5086",
+        email: "t2025040@cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "img/teacher_5.png",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "彭楚云",
+        role: "助理專員｜住宿服務組",
+        duties: "一、第二宿舍床位申請編排（副）。二、宿舍幹部訓練（副）。三、住宿生生活輔導服務及緊急事故處置（含輔導輪值）。四、幹部回娘家（3月）（校）。五、自治幹部交接會（11、4月）。六、宿舍比武（10月）（學輔）。七、宿舍安全警示系統宣導（學輔）。八、二宿住宿生生活自治會輔導與推展。九、臨時交辦事項。",
+        phone: "04-23303000",
+        ext: "#304",
+        email: "stafof@cyut.edu.tw",
+        area: "第二宿舍",
+        photo: "img/teacher_6.png",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "李綉慧",
+        role: "助理專員｜住宿服務組",
+        duties: "一、床位申請編排（二宿）。二、宿舍候補（二宿）。三、住宿生基本資料維護（二宿）。四、朝陽之聲（11月）。五、住宿生生活輔導服務及緊急事故處置（含輔導輪值）。六、臨時交辦事項。",
+        phone: "04-23303000",
+        ext: "#303",
+        email: "stafof@cyut.edu.tw",
+        area: "第二宿舍",
+        photo: "img/teacher_7.png",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "謝欣洋",
+        role: "助理專員｜住宿服務組",
+        duties: "一、第二宿舍電費結算。二、第二宿舍金融驗收。三、第二宿舍汽（機）車停車場管理業務。四、第二宿舍公共區域及環境管理。五、第二宿舍門禁安全維護管理。六、第二宿舍借用空間開放及鑰匙。七、協助第二宿舍修繕申請作業（副）。八、住宿生生活輔導服務及緊急事故處置（含輔導輪值）。九、臨時交辦事項。",
+        phone: "04-23303000",
+        ext: "#305",
+        email: "t5260523@gm.cyut.edu.tw",
+        area: "第二宿舍",
+        photo: "img/teacher_8.png",
+        isFemale: false,
+        hasGlasses: false
+      },
+      {
+        name: "曾柏鈞",
+        role: "助理專員｜住宿服務組",
+        duties: "一、宿舍幹部訓練（主、學輔）。二、住宿業務應急規劃（學輔）。三、網頁維護。四、宿舍管理資訊系統規劃。五、宿舍進住（二宿）。六、冬至團圓（十二月）（學輔）。七、財務稽查。八、保全及清潔作業。九、特色活動（學輔）。十、住宿生生活輔導服務及緊急事故處置（含輔導輪值）。十一、臨時交辦事項。",
+        phone: "04-23303000",
+        ext: "#306",
+        email: "t5240047@gm.cyut.edu.tw",
+        area: "第二宿舍",
+        photo: "img/teacher_9.png",
+        isFemale: false,
+        hasGlasses: false
+      },
+      {
+        name: "周于瑄",
+        role: "助理專員｜住宿服務組",
+        duties: "一、個人資料保護及內部控制稽核作業。二、宿舍老師值班編排及加班費用核銷作業。三、住宿個人事資料建立。四、住宿服務組法規研修。五、Email 收發。六、宿舍退宿（一宿）。七、二宿公車接駁車（含期票月票）事宜。八、住宿生生活輔導服務及緊急事故處置（含輔導輪值）。九、臨時交辦事項。",
+        phone: "04-23323000",
+        ext: "#5083",
+        email: "t2025039@c365.cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "img/teacher_10.png",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "謝正福",
+        role: "助理專員｜住宿服務組",
+        duties: "一、第二宿舍財產登記、清點與保管暨修繕申請作業（主）。二、第二宿舍門禁、電梯、消防設備維護事項。三、督導第二宿舍公共區域環境清潔及車輛停放。四、第二宿舍辦公室開放及設備管理。五、學務處輸傳承活動。六、住宿生生活輔導服務及緊急事故處置（含輔導輪值）。七、臨時交辦事項。",
+        phone: "04-23303000",
+        ext: "#302",
+        email: "t2026011@c365.cyut.edu.tw",
+        area: "第二宿舍",
+        photo: "",
+        isFemale: false,
+        hasGlasses: false
+      },
+      {
+        name: "陳品名",
+        role: "助理專員｜住宿服務組",
+        duties: "一、第一宿舍夜間門禁管制及安全巡查。二、第一宿舍點名系統統計聯繫與學生家長聯繫。三、彙整宿舍問卷滿意度調查作業。四、住宿生生活輔導服務及緊急事故處置（含輔導輪值）。五、臨時交辦事項。",
+        phone: "04-23303000",
+        ext: "無",
+        email: "stafof@cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "李哲瑜",
+        role: "助理專員｜住宿服務組",
+        duties: "一、客戶服務與公關。二、恐龍家長安撫師。三、深夜哲學與情感諮詢",
+        phone: "04-23303000",
+        ext: "5252",
+        email: "cyut@cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "img/three_1.jpg",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "魏奕旎",
+        role: "助理專員｜住宿服務組",
+        duties: "一、門禁與安全維護。二、鑰匙救援隊。三、抓違禁品特攻隊",
+        phone: "04-23303000",
+        ext: "5252",
+        email: "cyut@cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "img/three_2.jpg",
+        isFemale: true,
+        hasGlasses: false
+      },
+      {
+        name: "鍾筱瞳",
+        role: "助理專員｜住宿服務組",
+        duties: "一、宿舍檢查與驗收。二、清潔度鑑定師。三、失物招領考古學家",
+        phone: "04-23303000",
+        ext: "5252",
+        email: "cyut@cyut.edu.tw",
+        area: "第一宿舍",
+        photo: "img/three_3.jpg",
+        isFemale: true,
+        hasGlasses: false
+      },
+      // ★ 新增的小遊戲卡片（補滿第 4 頁第 4 格）
+      {
+        isGame: true,
+        name: "進入小遊戲",
+        role: "互動小工具｜宿舍小知識轉盤／今日幸運籤",
+        duties: "點擊上方「進入小遊戲」文字，隨機抽出今天晚餐吃什麼的霧峰美食轉盤，或是搖一搖籤筒領取今日幸運指數與實用宿舍小知識！",
+        link: "game/wufeng_dorm_spinner.html",
+        photo: "" // 若想換成自己的遊戲封面圖，直接填入路徑例如 "images/game.jpg"
+      }
+    ];
+
+    const itemsPerPage = 4;
+    let currentPage = 1;
+
+    function renderCards(page) {
+      const container = document.getElementById("cardsContainer");
+      container.innerHTML = "";
+      const start = (page - 1) * itemsPerPage;
+      const pageItems = staffData.slice(start, start + itemsPerPage);
+
+      pageItems.forEach((person, idx) => {
+        const themeIdx = (start + idx) % cuteThemes.length;
+        const theme = cuteThemes[themeIdx];
+        const card = document.createElement("article");
+        card.className = "staff-card";
+
+        // 判斷是否為「小遊戲」卡片
+        if (person.isGame) {
+          const gameCover = person.photo
+            ? `<img src="${person.photo}" alt="${person.name}">`
+            : createGameCoverSVG();
+
+          card.innerHTML = `
+            <a href="${person.link}" target="_blank" rel="noopener noreferrer" class="avatar-frame" style="--frame-bg:#fff7ed; --frame-border:#fdba74; --frame-accent:#ea580c; display:block; text-decoration:none;" title="點擊進入小遊戲">
+              ${gameCover}
+            </a>
+            <div class="info-section">
+              <div>
+                <div class="info-header">
+                  <div class="name-block">
+                    <h2>
+                      <a href="${person.link}" target="_blank" rel="noopener noreferrer" class="game-title-link">${person.name}</a>
+                    </h2>
+                    <div class="role">${person.role}</div>
+                  </div>
+                  <div class="contact-icons">
+                    <a class="icon-btn" href="${person.link}" target="_blank" rel="noopener noreferrer" title="進入小遊戲" style="text-decoration:none;">🎮</a>
+                  </div>
+                </div>
+                <div class="duty-block">
+                  <div class="section-label">遊戲介紹</div>
+                  <p class="duty-list">${person.duties}</p>
+                </div>
+              </div>
+              <div class="meta-block">
+                <div class="section-label">遊戲資訊</div>
+                <div class="meta-grid">
+                  <div class="meta-item">玩法：<span>霧峰美食轉盤／幸運籤筒</span></div>
+                  <div class="meta-item">連結：<span><a href="${person.link}" target="_blank" rel="noopener noreferrer" class="game-title-link">點此進入小遊戲 →</a></span></div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          // 原本的人員介紹卡片
+          const avatarContent = person.photo
+            ? `<img src="${person.photo}" alt="${person.name}">`
+            : createCuteAvatarSVG(themeIdx, person.isFemale, person.hasGlasses);
+
+          card.innerHTML = `
+            <div class="avatar-frame" style="--frame-bg:${theme.bg}; --frame-border:${theme.border}; --frame-accent:${theme.accent};">
+              ${avatarContent}
+            </div>
+            <div class="info-section">
+              <div>
+                <div class="info-header">
+                  <div class="name-block">
+                    <h2>${person.name}</h2>
+                    <div class="role">${person.role}</div>
+                  </div>
+                  <div class="contact-icons">
+                    <a class="icon-btn" href="tel:${person.phone}" title="撥打電話：${person.phone}">📞</a>
+                    <a class="icon-btn" href="mailto:${person.email}" title="寄送郵件：${person.email}">✉️</a>
+                    <button class="icon-btn" onclick="alert('分機號碼：${person.ext}')" title="分機：${person.ext}">☎️</button>
+                    <button class="icon-btn" onclick="alert('負責區域：${person.area}')" title="服務區域：${person.area}">🏠</button>
+                  </div>
+                </div>
+                <div class="duty-block">
+                  <div class="section-label">業務執掌</div>
+                  <p class="duty-list">${person.duties}</p>
+                </div>
+              </div>
+              <div class="meta-block">
+                <div class="section-label">聯絡資訊</div>
+                <div class="meta-grid">
+                  <div class="meta-item">代表號：<span>${person.phone}</span></div>
+                  <div class="meta-item">分機號碼：<span>${person.ext}</span></div>
+                  <div class="meta-item">負責區域：<span>${person.area}</span></div>
+                  <div class="meta-item">E-mail：<span>${person.email}</span></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderPagination() {
+      const pagination = document.getElementById("pagination");
+      const totalPages = Math.ceil(staffData.length / itemsPerPage);
+      pagination.innerHTML = "";
+      if (totalPages <= 1) return;
+
+      const prevBtn = document.createElement("button");
+      prevBtn.className = "page-btn";
+      prevBtn.textContent = "‹";
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.onclick = () => { currentPage--; update(); };
+      pagination.appendChild(prevBtn);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.className = `page-btn ${i === currentPage ? "active" : ""}`;
+        btn.textContent = i;
+        btn.onclick = () => { currentPage = i; update(); };
+        pagination.appendChild(btn);
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.className = "page-btn";
+      nextBtn.textContent = "›";
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.onclick = () => { currentPage++; update(); };
+      pagination.appendChild(nextBtn);
+    }
+
+    function update() {
+      renderCards(currentPage);
+      renderPagination();
+    }
+
+    update();
+  </script>
+</body>
+</html>

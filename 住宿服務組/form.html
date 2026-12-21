@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>住宿服務－表單下載｜朝陽科技大學 學生事務處</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- 連結外部樣式表 -->
+  <link rel="stylesheet" href="css/form.css" />
+</head>
+<body>
+
+  <!-- 頂部深藍綠主標頭 -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="brand-badge">CYUT</div>
+        <div class="brand-titles">
+          <div class="brand-sub" data-i18n="unitSub">朝陽科技大學 學生事務處 住宿服務組</div>
+          <h1 class="brand-main" data-i18n="pageTitle">住宿服務－表單下載</h1>
+        </div>
+      </div>
+
+      <!-- 置頂靠右：三語膠囊切換選單 -->
+      <div class="header-right">
+        <nav class="single-page-tag" aria-label="目前頁面">
+          <span class="dot"></span>
+          <span data-i18n="currentTab">表單下載</span>
+        </nav>
+
+        <div class="lang-switcher" role="group" aria-label="語言切換">
+          <button type="button" class="lang-btn active" data-lang="zh" onclick="setLanguage('zh')">繁體中文</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+          <button type="button" class="lang-btn" data-lang="vi" onclick="setLanguage('vi')">Tiếng Việt</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 滿版住宿服務公告循環輪播橫幅 -->
+  <section class="hero-carousel" aria-label="住宿服務公告輪播">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- Slide 1：宿舍樓長徵求中 -->
+      <div class="carousel-slide active">
+        <div class="slide-bg" style="background-image: url('img/二宿.jpg');"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag" data-i18n="slide1Tag">幹部招募公告</span>
+          <h2 class="slide-title" data-i18n="slide1Title">宿舍樓長與生活自治會幹部徵求中</h2>
+          <p class="slide-desc" data-i18n="slide1Desc">歡迎熱心服務之住宿同學踴躍報名參與甄選，請至下方「其他表單」下載幹部甄選報名表。</p>
+          <button type="button" class="slide-cta" onclick="jumpToForm('form-9')" data-i18n="slideCta">前往下載對應表單 →</button>
+        </div>
+      </div>
+
+      <!-- Slide 2：學生宿舍床位需求申請 -->
+      <div class="carousel-slide">
+        <div class="slide-bg" style="background-image: url('img/二宿2.jpg');"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag" data-i18n="slide2Tag">校內住宿申請</span>
+          <h2 class="slide-title" data-i18n="slide2Title">學生宿舍床位需求申請開放登記</h2>
+          <p class="slide-desc" data-i18n="slide2Desc">有校內住宿床位需求之同學，請下載並填妥「學生宿舍床位需求表」（提供 DOC / PDF 雙格式）。</p>
+          <button type="button" class="slide-cta" onclick="jumpToForm('form-1')" data-i18n="slideCta">前往下載對應表單 →</button>
+        </div>
+      </div>
+
+      <!-- Slide 3：校外賃居安全關懷與調查 -->
+      <div class="carousel-slide">
+        <div class="slide-bg" style="background-image: url('img/宿舍.jpg');"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag" data-i18n="slide3Tag">校外賃居關懷</span>
+          <h2 class="slide-title" data-i18n="slide3Title">校外賃居地址登錄與安全訪視表單</h2>
+          <p class="slide-desc" data-i18n="slide3Desc">校外租屋同學請定期更新現居地址調查表，如遇租屋糾紛亦可下載申訴單尋求協助。</p>
+          <button type="button" class="slide-cta" onclick="jumpToForm('form-4')" data-i18n="slideCta">前往下載對應表單 →</button>
+        </div>
+      </div>
+
+      <!-- Slide 4：越南文版住宿公約 -->
+      <div class="carousel-slide">
+        <div class="slide-bg" style="background-image: url('img/宿舍全景.jpeg');"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag" data-i18n="slide4Tag">外籍生專區</span>
+          <h2 class="slide-title" data-i18n="slide4Title">提供越南文版住宿同意書暨生活公約下載</h2>
+          <p class="slide-desc" data-i18n="slide4Desc">為服務越南籍住宿學生，本組提供繁體中文與越南文雙版本住宿同意書暨生活公約 PDF 檔案。</p>
+          <button type="button" class="slide-cta" onclick="jumpToForm('form-3')" data-i18n="slideCta">前往下載對應表單 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 左右圓形切換按鈕 -->
+    <button type="button" class="carousel-arrow prev" onclick="prevSlide()" aria-label="上一則公告">‹</button>
+    <button type="button" class="carousel-arrow next" onclick="nextSlide()" aria-label="下一則公告">›</button>
+
+    <!-- 底部暖黃膠囊指示點 -->
+    <div class="carousel-dots" id="carouselDots" role="tablist">
+      <button type="button" class="carousel-dot active" onclick="goToSlide(0)" aria-label="第 1 則公告"></button>
+      <button type="button" class="carousel-dot" onclick="goToSlide(1)" aria-label="第 2 則公告"></button>
+      <button type="button" class="carousel-dot" onclick="goToSlide(2)" aria-label="第 3 則公告"></button>
+      <button type="button" class="carousel-dot" onclick="goToSlide(3)" aria-label="第 4 則公告"></button>
+    </div>
+  </section>
+
+  <!-- 主要表單下載區 -->
+  <main class="main-container">
+    <!-- 篩選與搜尋工具列 -->
+    <section class="toolbar-card" aria-label="表單篩選與搜尋">
+      <div class="filter-tabs" role="tablist">
+        <button type="button" class="filter-tab active" data-cat="all" onclick="filterCategory('all')" data-i18n="catAll">全部表單 (10)</button>
+        <button type="button" class="filter-tab" data-cat="oncampus" onclick="filterCategory('oncampus')" data-i18n="catOnCampus">校內住宿服務表單 (3)</button>
+        <button type="button" class="filter-tab" data-cat="offcampus" onclick="filterCategory('offcampus')" data-i18n="catOffCampus">校外租屋服務表單 (5)</button>
+        <button type="button" class="filter-tab" data-cat="other" onclick="filterCategory('other')" data-i18n="catOther">其他表單 (2)</button>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="輸入關鍵字搜尋表單名稱..." data-i18n-placeholder="searchPlaceholder" />
+      </div>
+    </section>
+
+    <!-- 表單清單容器 -->
+    <div id="formsContainer"></div>
+
+    <!-- 無搜尋結果提示 -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <p data-i18n="noResults">找不到符合條件的表單，請嘗試其他關鍵字或切換分類。</p>
+    </div>
+  </main>
+
+  <!-- 深藍綠雙欄與 3x3 校內單位分機頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <!-- 左欄：單位與聯絡方式 -->
+        <div class="footer-info">
+          <h2 class="footer-title" data-i18n="footerOrg">朝陽科技大學 ｜ 學生事務處住宿服務組</h2>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label" data-i18n="addrLabel">地址：</span>
+              <span data-i18n="addrVal">413310 台中市霧峰區吉峰東路 168 號</span>
+            </li>
+            <li>
+              <span class="contact-label" data-i18n="telLabel">電話：</span>
+              <span>886-4-2332-3000</span>
+              <span class="divider">｜</span>
+              <span class="contact-label" data-i18n="faxLabel">傳真：</span>
+              <span>886-4-2374-2305</span>
+            </li>
+            <li>
+              <span class="contact-label" data-i18n="extLabel">住宿服務組：</span>
+              <span data-i18n="extVal">分機 5087</span>
+            </li>
+            <li>
+              <span class="contact-label" data-i18n="emailLabel">電子信箱：</span>
+              <a href="mailto:stafof@cyut.edu.tw" class="footer-email">stafof@cyut.edu.tw</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 右欄：校內單位分機 3x3 網格 -->
+        <div class="footer-extensions">
+          <h3 class="ext-heading" data-i18n="extHeading">校內單位分機</h3>
+          <div class="ext-grid">
+            <div class="ext-card">
+              <span class="ext-name" data-i18n="unit1">學生事務處</span>
+              <span class="ext-num">5002</span>
+            </div>
+            <div class="ext-card">
+              <span class="ext-name" data-i18n="unit2">生活輔導組</span>
+              <span class="ext-num">5012</span>
+            </div>
+            <div class="ext-card">
+              <span class="ext-name" data-i18n="unit3">課外活動組</span>
+              <span class="ext-num">5022</span>
+            </div>
+            <div class="ext-card">
+              <span class="ext-name" data-i18n="unit4">衛生保健組</span>
+              <span class="ext-num">5032</span>
+            </div>
+            <div class="ext-card">
+              <span class="ext-name" data-i18n="unit5">服務學習組</span>
+              <span class="ext-num">5042</span>
+            </div>
+            <div class="ext-card">
+              <span class="ext-name" data-i18n="unit6">學生發展中心</span>
+              <span class="ext-num">5056</span>
+            </div>
+            <div class="ext-card highlight">
+              <span class="ext-name" data-i18n="unit7">住宿服務組</span>
+              <span class="ext-num">5087</span>
+            </div>
+            <div class="ext-card">
+              <span class="ext-name" data-i18n="unit8">校安暨軍訓室</span>
+              <span class="ext-num">3043</span>
+            </div>
+            <div class="ext-card">
+              <span class="ext-name" data-i18n="unit9">體育室</span>
+              <span class="ext-num">3059</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部版權與回到頂端 -->
+      <div class="footer-bottom">
+        <p class="copyright" data-i18n="copyright">© 朝陽科技大學 學生事務處住宿服務組 ｜ 本組保有表單內容調整之權利</p>
+        <a href="#top" class="back-to-top" onclick="scrollToTop(event)" data-i18n="backTop">回到頁面頂端 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       彩蛋視窗：投籃機選答案「宿舍樓長三分球大賽」
+       ========================================================= -->
+  <div id="quizModal" class="quiz-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+    <div class="quiz-modal-card">
+      <div class="quiz-header">
+        <div class="quiz-badge-row">
+          <span class="quiz-egg-pill" data-i18n="quizEggBadge">🏀 隱藏彩蛋｜投籃機大挑戰</span>
+          <button type="button" class="quiz-close-btn" onclick="closeQuizModal()" aria-label="關閉視窗">✕</button>
+        </div>
+        <h2 id="quizModalTitle" class="quiz-title" data-i18n="quizTitle">宿舍樓長三分球問答挑戰賽</h2>
+        <p class="quiz-subtitle" data-i18n="quizSubtitle">閱讀上方題目，點擊對應答案的「籃框」或拖曳籃球投進得分！</p>
+      </div>
+
+      <div class="quiz-body" id="quizBody">
+        <!-- 進度與分數列 -->
+        <div class="quiz-status-bar">
+          <span class="quiz-progress-text" id="quizProgressText">第 1 / 5 題</span>
+          <span class="quiz-score-pill" id="quizScoreText">目前得分：0 分</span>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quizProgressFill" style="width: 20%;"></div>
+        </div>
+
+        <!-- 1. 題目在最上方 -->
+        <div class="quiz-question-box">
+          <div class="quiz-q-tag" id="quizCategoryTag">【緊急應變篇】</div>
+          <h3 class="quiz-q-text" id="quizQuestionText">題目載入中...</h3>
+        </div>
+
+        <!-- 2. 三座投籃框球場區 -->
+        <div class="court-arena" id="courtArena">
+          <div class="hoops-row" id="hoopsRow">
+            <!-- 由 JS 動態生成 3 座籃框 (A, B, C) -->
+          </div>
+
+          <!-- 底部發球區與可拖曳/自動飛行的籃球 -->
+          <div class="ball-launch-zone">
+            <div class="launch-hint" id="launchHint" data-i18n="shootHint">👆 點擊任一籃框直接投籃，或按住籃球往上甩進籃框！</div>
+            <div class="basketball-wrapper" id="ballWrapper">
+              <div class="basketball" id="basketball" title="按住拖曳投籃或點擊上方籃框">🏀</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 答案解析區 -->
+        <div class="quiz-feedback" id="quizFeedback" style="display: none;">
+          <div class="quiz-feedback-title" id="quizFeedbackTitle"></div>
+          <p class="quiz-feedback-desc" id="quizFeedbackDesc"></p>
+        </div>
+
+        <!-- 底部操作列 -->
+        <div class="quiz-actions">
+          <a id="quizDirectPdfLink" href="https://stafof.cyut.edu.tw/var/file/3/1003/img/80/132707976.pdf" target="_blank" rel="noopener noreferrer" class="quiz-skip-pdf" onclick="showToast(getForm9Name(), 'PDF')" data-i18n="quizDirectDownload">
+            直接下載報名表 (PDF) ↗
+          </a>
+          <button type="button" id="quizNextBtn" class="quiz-next-btn" style="display: none;" onclick="nextQuizQuestion()" data-i18n="quizNextBtn">
+            下一題 →
+          </button>
+        </div>
+      </div>
+
+      <!-- 結算畫面 -->
+      <div class="quiz-result-body" id="quizResultBody" style="display: none;">
+        <div class="result-medal" id="resultMedal">🏆</div>
+        <div class="result-rank" id="resultRank">神射手金牌樓長候選人</div>
+        <div class="result-score" id="resultScore">總得分：100 / 100 分</div>
+        <p class="result-comment" id="resultComment">太神啦！百發百中空心入網！你對宿舍公約與緊急應變瞭若指掌，快下載報名表加入幹部行列吧！</p>
+
+        <div class="result-btn-group">
+          <button type="button" class="quiz-retry-btn" onclick="startQuiz()" data-i18n="quizRetryBtn">再挑戰一次 ↻</button>
+          <a href="https://stafof.cyut.edu.tw/var/file/3/1003/img/80/132707976.pdf" target="_blank" rel="noopener noreferrer" class="quiz-final-pdf-btn" onclick="showToast(getForm9Name(), 'PDF')" data-i18n="quizFinalPdfBtn">
+            立即開啟幹部甄選報名表 (PDF) ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右下角下載提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 10 項表單資料與學校官方原始下載連結
+    const formsData = [
+      {
+        id: 'form-1',
+        category: 'oncampus',
+        name: {
+          zh: '學生宿舍床位需求表',
+          en: 'Student Dormitory Bed Application Form',
+          vi: 'Đơn đăng ký nhu cầu giường ký túc xá sinh viên'
+        },
+        docType: 'DOC',
+        docUrl: 'https://stafof.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MekV6TDNCMFlWOHpOVGMyTUY4NE56azRNakU1WHprNU5qSTFMbVJ2WTNnPQ==&fname=WSGGTSB00010A1KKEDLKFCMOQOMOWTGG2034YWHCVX250040QKYWGHEGLO10B0OKLOTSXXHHA404PO14FCSWTSJGWXICQLB1GGJDXWTSWS2030B0USGGB5PKUS4044YX44LKJGGDMKNKLOYSWX24OKMPIHRLQPRO34DCJGPKWS00LKQKWW40UT0000B0LOIGYWB4GDXWB430A1A1',
+        pdfUrl: 'https://stafof.cyut.edu.tw/var/file/3/1003/attach/13/pta_35761_3869629_99629.pdf'
+      },
+      {
+        id: 'form-2',
+        category: 'oncampus',
+        name: {
+          zh: '住宿同意書暨生活公約',
+          en: 'Dormitory Agreement & Living Convention',
+          vi: 'Bản cam kết nội trú và Quy ước sinh hoạt'
+        },
+        docType: null,
+        docUrl: null,
+        pdfUrl: 'https://stafof.cyut.edu.tw/var/file/3/1003/img/80/240698428.pdf'
+      },
+      {
+        id: 'form-3',
+        category: 'oncampus',
+        name: {
+          zh: '住宿同意書暨生活公約(越南文)',
+          en: 'Dormitory Agreement & Living Convention (Vietnamese)',
+          vi: 'Bản cam kết nội trú và Quy ước sinh hoạt (Tiếng Việt)'
+        },
+        docType: null,
+        docUrl: null,
+        pdfUrl: 'https://stafof.cyut.edu.tw/var/file/3/1003/img/80/355792767.pdf'
+      },
+      {
+        id: 'form-4',
+        category: 'offcampus',
+        name: {
+          zh: '學生現居地址調查表',
+          en: 'Student Current Residence Address Survey',
+          vi: 'Phiếu khảo sát địa chỉ cư trú hiện tại của sinh viên'
+        },
+        docType: 'EXCEL',
+        docUrl: 'https://stafof.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelU1TDNCMFlWOHlOalUzT0Y4NE56WTFOVFk0WHpJeE16Z3lMbmhzY3c9PQ==&fname=WSGGTSB00010A1KKEDLKFCMOQOMOWTGG14JCJDNPVXIDLK40ZWNKPP54LO10A0OKWW54ZX05A404XTXTFCSWTSMOB0MOICHCMLVXXWA0XWA4VSFCFHA4B5PKUS4044YXTSLKQKTXKKPK2524PKJCNKNP2135A5A4',
+        pdfUrl: null
+      },
+      {
+        id: 'form-5',
+        category: 'offcampus',
+        name: {
+          zh: '學生校外租屋問題申訴單',
+          en: 'Off-Campus Rental Issue Complaint Form',
+          vi: 'Đơn khiếu nại vấn đề thuê nhà ngoài trường'
+        },
+        docType: 'DOC',
+        docUrl: 'https://stafof.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelV4TDNCMFlWOHlOalUzTjE4MU1USTVNVGcyWHpJeE16VTBMbVJ2WXc9PQ==&fname=WSGGTSB00010A1KKEDLKFCMOQOMOWTGGYSUWCCYSTXUXLK40NKRO45B4WSLKJGEGNO00B5IHA404TXJGRKXSTSIG50B0MK35CC35NOTSYSMK30B0SSOKYWFCNPPO44OOHCA0UWIGRKKODC20DGB0YWMPUTRLPKSSNKECUSDGWSOKSTB0DGTSPLJHEDXWPK10',
+        pdfUrl: null
+      },
+      {
+        id: 'form-6',
+        category: 'offcampus',
+        name: {
+          zh: '校外賃居學生訪視紀錄表',
+          en: 'Off-Campus Student Visitation Record Form',
+          vi: 'Biên bản thăm hỏi sinh viên thuê trọ ngoài trường'
+        },
+        docType: 'DOC',
+        docUrl: 'https://stafof.cyut.edu.tw/var/file/3/1003/img/1131/839099613.doc',
+        pdfUrl: null
+      },
+      {
+        id: 'form-7',
+        category: 'offcampus',
+        name: {
+          zh: '教育部校外賃居處所安全關懷訪視表',
+          en: 'MOE Off-Campus Housing Safety Care Visitation Checklist',
+          vi: 'Bảng kiểm tra an toàn nơi ở ngoài trường (Bộ Giáo dục)'
+        },
+        docType: null,
+        docUrl: null,
+        pdfUrl: 'https://stafof.cyut.edu.tw/var/file/3/1003/attach/48/pta_26575_3103377_21070.pdf'
+      },
+      {
+        id: 'form-8',
+        category: 'offcampus',
+        name: {
+          zh: '朝陽科大租屋資訊網站登錄服務申請表',
+          en: 'CYUT Rental Information Website Registration Application',
+          vi: 'Đơn đăng ký dịch vụ đăng tin trên trang web nhà trọ CYUT'
+        },
+        docType: 'DOC',
+        docUrl: 'https://stafof.cyut.edu.tw/var/file/3/1003/img/1131/381894403.doc',
+        pdfUrl: null
+      },
+      {
+        id: 'form-9',
+        category: 'other',
+        isEasterEgg: true,
+        name: {
+          zh: '朝陽科技大學住宿生生活自治會幹部甄選報名表',
+          en: 'CYUT Dormitory Student Self-Governance Association Officer Application',
+          vi: 'Đơn ứng cử Ban cán sự Hội tự quản sinh viên nội trú CYUT'
+        },
+        docType: null,
+        docUrl: null,
+        pdfUrl: 'https://stafof.cyut.edu.tw/var/file/3/1003/img/80/132707976.pdf'
+      },
+      {
+        id: 'form-10',
+        category: 'other',
+        name: {
+          zh: '個人資料當事人權利行使申請表',
+          en: 'Personal Data Subject Rights Exercise Application Form',
+          vi: 'Đơn yêu cầu thực hiện quyền của chủ thể dữ liệu cá nhân'
+        },
+        docType: 'DOC',
+        docUrl: 'https://stafof.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelExTDNCMFlWOHlOVE0zTlY4NU5UWTJPVEUyWHpZNE5Ua3lMbVJ2WXc9PQ==&fname=WS5401A0LODCTTYX04LKRKWTRKNKOOIC14B0DCYS41GDQP44OKZWYWTWDG54JGB0NO00GDZX000454WSKOOKUWICB0FGWSHCNPVXXW40WSB0WXPO50GGUWOKRKPOIDYXFGNO54TXZSKOHGWSOPEG0435NPQLUTDGSSNK45FGDG545050A4QOZXKK20B0MOIGTW14PKNPOP2435QLZTNPPOSSZWB4VSKLWWPOROOKMKKKLPNP24B0DHHG',
+        pdfUrl: null
+      }
+    ];
+
+    // 投籃機問答題庫（每題 3 個籃框選項，支援三語）
+    const quizData = [
+      {
+        category: { zh: '【緊急應變篇】', en: '[Emergency Response]', vi: '[Ứng phó Khẩn cấp]' },
+        question: {
+          zh: '深夜有住宿生突發急病或遇到緊急安全事故時，樓長應立即撥打朝陽科大 24 小時校安緊急專線，請問號碼是？',
+          en: 'If a dorm resident falls suddenly ill late at night, what is CYUT’s 24-hour Campus Security Hotline?',
+          vi: 'Nếu sinh viên bị ốm đột xuất vào ban đêm, số đường dây nóng An ninh 24/24 của CYUT là gì?'
+        },
+        options: {
+          zh: ['04-2332-0808', '04-2332-9999', '04-2332-1234'],
+          en: ['04-2332-0808', '04-2332-9999', '04-2332-1234'],
+          vi: ['04-2332-0808', '04-2332-9999', '04-2332-1234']
+        },
+        answer: 0,
+        explanation: {
+          zh: '空心進球！正確答案是 04-2332-0808，校安中心 24 小時全年無休，遇緊急狀況請第一時間通報並通知宿舍管理員。',
+          en: 'Swish! 04-2332-0808 is the 24/7 Campus Security Center emergency line. Always call immediately and notify the dorm supervisor.',
+          vi: 'Vào rổ! 04-2332-0808 là đường dây nóng 24/24 của Trung tâm An ninh trường học.'
+        }
+      },
+      {
+        category: { zh: '【宿舍用電安全篇】', en: '[Electrical Safety]', vi: '[An toàn Điện KTX]' },
+        question: {
+          zh: '樓長晚間巡檢發現寢室內有同學正使用「電磁爐煮火鍋」，依宿舍生活公約應如何處理？',
+          en: 'During evening rounds, you see a resident using an induction cooker for hotpot in their room. What should you do?',
+          vi: 'Khi kiểm tra buổi tối, bạn thấy sinh viên dùng bếp từ nấu lẩu trong phòng. Bạn nên làm gì?'
+        },
+        options: {
+          zh: [
+            '一起加入吃火鍋並幫忙把風',
+            '溫和勸導立即停止使用高功率烹煮電器並說明跳電風險',
+            '叫他把房門關起來偷偷煮就好'
+          ],
+          en: [
+            'Join the hotpot party and keep watch',
+            'Politely advise stopping immediately due to fire/trip hazards',
+            'Tell them to close the door and cook quietly'
+          ],
+          vi: [
+            'Tham gia ăn lẩu cùng và canh chừng',
+            'Nhắc nhở nhẹ nhàng ngừng sử dụng vì nguy cơ cháy nổ',
+            'Bảo đóng cửa lại rồi nấu lén'
+          ]
+        },
+        answer: 1,
+        explanation: {
+          zh: '漂亮三分球！高功率烹煮電器極易造成電路過載跳電甚至火災，樓長應友善勸導同學至指定區域使用。',
+          en: 'Nice 3-pointer! High-wattage cookers cause circuit overloads and fire hazards. Kindly remind residents of safety rules.',
+          vi: 'Cú ném 3 điểm tuyệt đẹp! Thiết bị công suất lớn dễ gây quá tải điện và cháy nổ.'
+        }
+      },
+      {
+        category: { zh: '【門禁與訪客篇】', en: '[Access & Visitors]', vi: '[Ra vào & Khách thăm]' },
+        question: {
+          zh: '若有非本棟住宿之親友想要進入寢室樓層參觀，下列哪一項做法才符合宿舍管理規定？',
+          en: 'If a non-resident friend wants to visit the dorm living floors, what is the proper procedure?',
+          vi: 'Nếu bạn bè không ở nội trú muốn lên tầng phòng ở tham quan, cách làm nào đúng quy định?'
+        },
+        options: {
+          zh: [
+            '借自己的學生證給對方刷卡進門',
+            '趁前面同學開門時尾隨溜進去',
+            '於 1 樓服務台辦理會客登記，嚴禁帶入寢室區'
+          ],
+          en: [
+            'Lend your student ID card to swipe them in',
+            'Tailgate behind someone opening the door',
+            'Register at 1F desk; no visitors in dorm room floors'
+          ],
+          vi: [
+            'Cho mượn thẻ sinh viên để quẹt cửa vào',
+            'Đi theo đuôi người phía trước lẻn vào',
+            'Đăng ký tại quầy tầng 1; cấm đưa vào khu phòng ở'
+          ]
+        },
+        answer: 2,
+        explanation: {
+          zh: '精準入網！訪客須於服務台登記並在指定會客區交談，嚴禁外借門禁卡或擅帶非住宿生進入寢室樓層。',
+          en: 'Bullseye! Visitors must register at the service desk and stay in designated lounge areas to protect residents’ safety.',
+          vi: 'Chuẩn xác! Khách phải đăng ký tại quầy dịch vụ và gặp mặt tại khu vực quy định.'
+        }
+      },
+      {
+        category: { zh: '【服務與溝通篇】', en: '[Service & Communication]', vi: '[Phục vụ & Giao tiếp]' },
+        question: {
+          zh: '每學期樓長與生活自治會幹部最重要的日常任務之一是什麼？',
+          en: 'What is one of the most important regular duties of Dormitory Floor Leaders?',
+          vi: 'Một trong những nhiệm vụ thường xuyên quan trọng nhất của Trưởng tầng là gì?'
+        },
+        options: {
+          zh: [
+            '傳達住宿服務組公告、關懷樓層同學並反映報修',
+            '每天幫全樓層同學買早餐跟代點名',
+            '隨意進入同學寢室檢查私人行李'
+          ],
+          en: [
+            'Relay announcements, care for residents & report repairs',
+            'Buy breakfast and sign attendance for everyone',
+            'Enter rooms unannounced to inspect luggage'
+          ],
+          vi: [
+            'Truyền đạt thông báo, quan tâm SV & báo cáo sửa chữa',
+            'Mua bữa sáng và điểm danh hộ cả tầng',
+            'Tự ý vào phòng kiểm tra hành lý cá nhân'
+          ]
+        },
+        answer: 0,
+        explanation: {
+          zh: '完美進籃！樓長是住宿生與住宿服務組之間最重要的橋樑，協助宣導公告、關懷適應並回報公共設施修繕。',
+          en: 'Swish! Floor leaders serve as the vital bridge between residents and the Housing Services Section.',
+          vi: 'Vào rổ! Trưởng tầng là cầu nối quan trọng giữa sinh viên nội trú và Tổ Dịch vụ Nội trú.'
+        }
+      },
+      {
+        category: { zh: '【生活公約與安寧篇】', en: '[Quiet Hours & Harmony]', vi: '[Giờ yên tĩnh & Hòa hợp]' },
+        question: {
+          zh: '晚間進入宿舍安寧時段後，若有同學在走廊大聲喧嘩影響他人休息，樓長該怎麼做？',
+          en: 'During quiet hours at night, if residents are shouting in the hallway, how should a floor leader handle it?',
+          vi: 'Vào giờ yên tĩnh ban đêm, nếu có sinh viên nói chuyện ồn ào ngoài hành lang, trưởng tầng nên làm gì?'
+        },
+        options: {
+          zh: [
+            '拿出大聲公在走廊對罵',
+            '禮貌上前友善提醒已進入安寧時段，請降低音量',
+            '直接把該寢室總電源關掉'
+          ],
+          en: [
+            'Use a megaphone to argue back in the hallway',
+            'Politely remind them of quiet hours & lower volume',
+            'Shut off their room’s main circuit breaker'
+          ],
+          vi: [
+            'Dùng loa phóng thanh cãi nhau ngoài hành lang',
+            'Nhắc nhở lịch sự đã đến giờ yên tĩnh, đề nghị giảm âm lượng',
+            'Tắt thẳng cầu dao điện tổng của phòng đó'
+          ]
+        },
+        answer: 1,
+        explanation: {
+          zh: '壓哨絕殺！理性、同理且堅定的溝通是優秀樓長的核心超能力，既能維護安寧又能促進鄰居間的和諧！',
+          en: 'Buzzer beater! Calm, empathetic, and respectful communication is a great floor leader’s superpower!',
+          vi: 'Cú ném quyết định! Giao tiếp lịch sự và thấu hiểu là kỹ năng cốt lõi của một trưởng tầng xuất sắc!'
+        }
+      }
+    ];
+
+    // 三語介面字典
+    const i18n = {
+      zh: {
+        unitSub: '朝陽科技大學 學生事務處 住宿服務組',
+        pageTitle: '住宿服務－表單下載',
+        currentTab: '表單下載',
+        slide1Tag: '幹部招募公告',
+        slide1Title: '宿舍樓長與生活自治會幹部徵求中',
+        slide1Desc: '歡迎熱心服務之住宿同學踴躍報名參與甄選，請至下方「其他表單」下載幹部甄選報名表。',
+        slide2Tag: '校內住宿申請',
+        slide2Title: '學生宿舍床位需求申請開放登記',
+        slide2Desc: '有校內住宿床位需求之同學，請下載並填妥「學生宿舍床位需求表」（提供 DOC / PDF 雙格式）。',
+        slide3Tag: '校外賃居關懷',
+        slide3Title: '校外賃居地址登錄與安全訪視表單',
+        slide3Desc: '校外租屋同學請定期更新現居地址調查表，如遇租屋糾紛亦可下載申訴單尋求協助。',
+        slide4Tag: '外籍生專區',
+        slide4Title: '提供越南文版住宿同意書暨生活公約下載',
+        slide4Desc: '為服務越南籍住宿學生，本組提供繁體中文與越南文雙版本住宿同意書暨生活公約 PDF 檔案。',
+        slideCta: '前往下載對應表單 →',
+        catAll: '全部表單 (10)',
+        catOnCampus: '校內住宿服務表單 (3)',
+        catOffCampus: '校外租屋服務表單 (5)',
+        catOther: '其他表單 (2)',
+        searchPlaceholder: '輸入關鍵字搜尋表單名稱...',
+        noResults: '找不到符合條件的表單，請嘗試其他關鍵字或切換分類。',
+        thFormName: '表單名稱',
+        thWordFile: 'WORD 檔案',
+        thPdfFile: 'PDF 檔案',
+        sectionOnCampus: '校內住宿服務表單',
+        sectionOffCampus: '校外租屋服務表單',
+        sectionOther: '其他表單',
+        toastDownload: '正在開啟官方檔案下載：',
+        footerOrg: '朝陽科技大學 ｜ 學生事務處住宿服務組',
+        addrLabel: '地址：',
+        addrVal: '413310 台中市霧峰區吉峰東路 168 號',
+        telLabel: '電話：',
+        faxLabel: '傳真：',
+        extLabel: '住宿服務組：',
+        extVal: '分機 5087',
+        emailLabel: '電子信箱：',
+        extHeading: '校內單位分機',
+        unit1: '學生事務處',
+        unit2: '生活輔導組',
+        unit3: '課外活動組',
+        unit4: '衛生保健組',
+        unit5: '服務學習組',
+        unit6: '學生發展中心',
+        unit7: '住宿服務組',
+        unit8: '校安暨軍訓室',
+        unit9: '體育室',
+        copyright: '© 朝陽科技大學 學生事務處住宿服務組 ｜ 本組保有表單內容調整之權利',
+        backTop: '回到頁面頂端 ↑',
+        // 投籃機問答多語系字串
+        quizEggBadge: '🏀 隱藏彩蛋｜投籃機大挑戰',
+        quizTitle: '宿舍樓長三分球問答挑戰賽',
+        quizSubtitle: '閱讀上方題目，點擊對應答案的「籃框」或拖曳籃球投進得分！',
+        shootHint: '👆 點擊任一籃框直接投籃，或按住籃球往上甩進籃框！',
+        shootDoneHint: '🏀 已出手！請查看下方裁判解析與得分',
+        quizDirectDownload: '直接下載報名表 (PDF) ↗',
+        quizNextBtn: '下一題 →',
+        quizSeeResultBtn: '查看挑戰結果 🏆',
+        quizRetryBtn: '再挑戰一次 ↻',
+        quizFinalPdfBtn: '立即開啟幹部甄選報名表 (PDF) ↗',
+        quizCorrectTitle: '🔥 空心進球！答對了（+20 分）',
+        quizWrongTitle: '💨 擦框而出！來看看正確觀念',
+        quizProgressFmt: (cur, tot) => `第 ${cur} / ${tot} 題`,
+        quizScoreFmt: (sc) => `目前得分：${sc} 分`,
+        quizFinalScoreFmt: (sc) => `總得分：${sc} / 100 分`,
+        rankHigh: '神射手金牌樓長候選人',
+        commentHigh: '百發百中空心入網！你對宿舍公約與緊急應變瞭若指掌，絕對是神隊友級的樓長人選，快下載報名表加入我們！',
+        rankMid: '潛力三分球樓長候選人',
+        commentMid: '手感很不錯喔！只要再熟悉幾項細節，你就能成為深受大家信賴的優秀樓長，趕快下載報名表吧！',
+        rankLow: '熱血見習小幫手',
+        commentLow: '很有熱情喔！經過這次投籃特訓已經掌握重點了，歡迎下載報名表一起在服務中成長！'
+      },
+      en: {
+        unitSub: 'Student Housing Services Section, Office of Student Affairs, CYUT',
+        pageTitle: 'Housing Services - Form Downloads',
+        currentTab: 'Form Downloads',
+        slide1Tag: 'Leadership Recruitment',
+        slide1Title: 'Dormitory Floor Leaders & Self-Governance Officers Wanted',
+        slide1Desc: 'Passionate dorm residents are welcome to apply! Download the Officer Selection Application Form under "Other Forms" below.',
+        slide2Tag: 'On-Campus Housing',
+        slide2Title: 'Dormitory Bed Application Now Open',
+        slide2Desc: 'Students requiring on-campus housing may download the Dormitory Bed Application Form in DOC or PDF format.',
+        slide3Tag: 'Off-Campus Care',
+        slide3Title: 'Off-Campus Address Registration & Safety Forms',
+        slide3Desc: 'Off-campus renters please update your residence address survey regularly or download the rental complaint form if needed.',
+        slide4Tag: 'International Students',
+        slide4Title: 'Vietnamese Dormitory Agreement & Convention Available',
+        slide4Desc: 'Both Traditional Chinese and Vietnamese PDF versions of the Dormitory Agreement & Living Convention are available below.',
+        slideCta: 'Go to Form Download →',
+        catAll: 'All Forms (10)',
+        catOnCampus: 'On-Campus Housing (3)',
+        catOffCampus: 'Off-Campus Rental (5)',
+        catOther: 'Other Forms (2)',
+        searchPlaceholder: 'Search form name by keyword...',
+        noResults: 'No matching forms found. Please try another keyword or category.',
+        thFormName: 'Form Name',
+        thWordFile: 'WORD File',
+        thPdfFile: 'PDF File',
+        sectionOnCampus: 'On-Campus Housing Service Forms',
+        sectionOffCampus: 'Off-Campus Rental Service Forms',
+        sectionOther: 'Other Forms',
+        toastDownload: 'Opening official file download: ',
+        footerOrg: 'Chaoyang University of Technology | Student Housing Services Section',
+        addrLabel: 'Address: ',
+        addrVal: 'No. 168, Jifeng E. Rd., Wufeng Dist., Taichung City 413310, Taiwan',
+        telLabel: 'Tel: ',
+        faxLabel: 'Fax: ',
+        extLabel: 'Housing Services: ',
+        extVal: 'Ext. 5087',
+        emailLabel: 'Email: ',
+        extHeading: 'Campus Extensions',
+        unit1: 'Office of Student Affairs',
+        unit2: 'Student Assistance',
+        unit3: 'Extracurricular Activities',
+        unit4: 'Health Services',
+        unit5: 'Service-Learning',
+        unit6: 'Student Development',
+        unit7: 'Housing Services',
+        unit8: 'Campus Security',
+        unit9: 'Physical Education',
+        copyright: '© Student Housing Services Section, CYUT | All Rights Reserved',
+        backTop: 'Back to Top ↑',
+        quizEggBadge: '🏀 Easter Egg | Hoop Trivia Challenge',
+        quizTitle: 'Floor Leader 3-Point Trivia Shootout',
+        quizSubtitle: 'Read the question above and tap or drag the basketball into the matching hoop!',
+        shootHint: '👆 Tap any hoop to shoot, or drag & flick the basketball into a hoop!',
+        shootDoneHint: '🏀 Shot taken! Check the referee explanation below.',
+        quizDirectDownload: 'Download Form Directly (PDF) ↗',
+        quizNextBtn: 'Next Question →',
+        quizSeeResultBtn: 'See My Result 🏆',
+        quizRetryBtn: 'Play Again ↻',
+        quizFinalPdfBtn: 'Open Officer Application Form (PDF) ↗',
+        quizCorrectTitle: '🔥 Swish! Nothing But Net (+20 pts)',
+        quizWrongTitle: '💨 Rim Out! Here is the key rule:',
+        quizProgressFmt: (cur, tot) => `Question ${cur} / ${tot}`,
+        quizScoreFmt: (sc) => `Score: ${sc} pts`,
+        quizFinalScoreFmt: (sc) => `Final Score: ${sc} / 100 pts`,
+        rankHigh: 'Sharpshooter Gold Floor Leader',
+        commentHigh: 'Unstoppable! You nailed every shot and know every dorm rule by heart. Download the form and join us!',
+        rankMid: 'Rising Star 3-Point Candidate',
+        commentMid: 'Great shooting! With just a bit more practice, you will be a trusted floor leader. Download the form to apply!',
+        rankLow: 'Enthusiastic Dorm Rookie',
+        commentLow: 'Awesome spirit! Now that you have completed the shootout training, download the form and apply today!'
+      },
+      vi: {
+        unitSub: 'Tổ Dịch vụ Nội trú - Phòng Công tác Sinh viên, ĐH Triều Dương (CYUT)',
+        pageTitle: 'Dịch vụ Nội trú - Tải Biểu mẫu',
+        currentTab: 'Tải Biểu mẫu',
+        slide1Tag: 'Tuyển dụng Cán bộ',
+        slide1Title: 'Tuyển Trưởng tầng Ký túc xá & Cán bộ Hội tự quản',
+        slide1Desc: 'Hoan nghênh sinh viên nội trú nhiệt tình đăng ký ứng tuyển. Vui lòng tải đơn đăng ký tại mục "Biểu mẫu khác" bên dưới.',
+        slide2Tag: 'Nội trú trong trường',
+        slide2Title: 'Mở đăng ký Nhu cầu Giường Ký túc xá Sinh viên',
+        slide2Desc: 'Sinh viên có nhu cầu ở ký túc xá vui lòng tải và điền Đơn đăng ký nhu cầu giường (định dạng DOC / PDF).',
+        slide3Tag: 'Hỗ trợ thuê trọ',
+        slide3Title: 'Biểu mẫu Đăng ký Địa chỉ & Thăm hỏi An toàn Ngoài trường',
+        slide3Desc: 'Sinh viên thuê trọ ngoài trường vui lòng cập nhật phiếu khảo sát địa chỉ hoặc tải đơn khiếu nại khi cần hỗ trợ.',
+        slide4Tag: 'Sinh viên Quốc tế',
+        slide4Title: 'Cung cấp Bản cam kết Nội trú & Quy ước bản Tiếng Việt',
+        slide4Desc: 'Hỗ trợ sinh viên Việt Nam với đầy đủ bản PDF Tiếng Việt và Tiếng Trung của Bản cam kết nội trú.',
+        slideCta: 'Đến mục tải biểu mẫu →',
+        catAll: 'Tất cả biểu mẫu (10)',
+        catOnCampus: 'Nội trú trong trường (3)',
+        catOffCampus: 'Thuê trọ ngoài trường (5)',
+        catOther: 'Biểu mẫu khác (2)',
+        searchPlaceholder: 'Nhập từ khóa tìm kiếm tên biểu mẫu...',
+        noResults: 'Không tìm thấy biểu mẫu phù hợp. Vui lòng thử từ khóa khác.',
+        thFormName: 'Tên biểu mẫu',
+        thWordFile: 'Tệp WORD',
+        thPdfFile: 'Tệp PDF',
+        sectionOnCampus: 'Biểu mẫu Dịch vụ Nội trú trong trường',
+        sectionOffCampus: 'Biểu mẫu Dịch vụ Thuê trọ ngoài trường',
+        sectionOther: 'Biểu mẫu khác',
+        toastDownload: 'Đang mở tải xuống tệp chính thức: ',
+        footerOrg: 'Đại học Khoa học Kỹ thuật Triều Dương | Tổ Dịch vụ Nội trú',
+        addrLabel: 'Địa chỉ: ',
+        addrVal: 'Số 168, Đường Jifeng E., Khu Wufeng, TP. Đài Trung 413310, Đài Loan',
+        telLabel: 'Điện thoại: ',
+        faxLabel: 'Fax: ',
+        extLabel: 'Tổ Dịch vụ Nội trú: ',
+        extVal: 'Máy lẻ 5087',
+        emailLabel: 'Email: ',
+        extHeading: 'Số máy lẻ các đơn vị',
+        unit1: 'Phòng Công tác SV',
+        unit2: 'Tổ Hỗ trợ Đời sống',
+        unit3: 'Tổ Hoạt động Ngoại khóa',
+        unit4: 'Tổ Y tế Sức khỏe',
+        unit5: 'Tổ Học tập Phục vụ',
+        unit6: 'TT Phát triển SV',
+        unit7: 'Tổ Dịch vụ Nội trú',
+        unit8: 'Phòng An ninh & Quân sự',
+        unit9: 'Phòng Thể dục Thể thao',
+        copyright: '© Tổ Dịch vụ Nội trú, ĐH Triều Dương (CYUT) | Bảo lưu mọi quyền',
+        backTop: 'Lên đầu trang ↑',
+        quizEggBadge: '🏀 Thử thách Bí mật | Ném bóng Đố vui',
+        quizTitle: 'Thử thách Ném bóng Trưởng tầng Ký túc xá',
+        quizSubtitle: 'Đọc câu hỏi phía trên và chạm vào bảng rổ tương ứng hoặc kéo bóng ném vào rổ!',
+        shootHint: '👆 Chạm vào bảng rổ bất kỳ để ném bóng, hoặc kéo quả bóng thả vào rổ!',
+        shootDoneHint: '🏀 Đã ném bóng! Xem giải thích bên dưới nhé.',
+        quizDirectDownload: 'Tải trực tiếp đơn đăng ký (PDF) ↗',
+        quizNextBtn: 'Câu tiếp theo →',
+        quizSeeResultBtn: 'Xem kết quả 🏆',
+        quizRetryBtn: 'Chơi lại lần nữa ↻',
+        quizFinalPdfBtn: 'Mở Đơn ứng cử Cán bộ ngay (PDF) ↗',
+        quizCorrectTitle: '🔥 Vào rổ hoàn hảo! Chính xác (+20 điểm)',
+        quizWrongTitle: '💨 Chệch rổ rồi! Hãy xem quy định đúng nhé:',
+        quizProgressFmt: (cur, tot) => `Câu ${cur} / ${tot}`,
+        quizScoreFmt: (sc) => `Điểm hiện tại: ${sc} điểm`,
+        quizFinalScoreFmt: (sc) => `Tổng điểm: ${sc} / 100 điểm`,
+        rankHigh: 'Xạ thủ Trưởng tầng Huy chương Vàng',
+        commentHigh: 'Quá đỉnh! Bạn ném bách phát bách trúng và nắm vững mọi nội quy ký túc xá. Hãy tải đơn đăng ký ngay!',
+        rankMid: 'Ứng viên Trưởng tầng Triển vọng',
+        commentMid: 'Ném tốt lắm! Chỉ cần lưu ý thêm vài chi tiết nhỏ là bạn sẽ trở thành trưởng tầng đáng tin cậy!',
+        rankLow: 'Trợ lý Nội trú Nhiệt huyết',
+        commentLow: 'Tinh thần rất tuyệt! Qua bài tập ném bóng này bạn đã nắm được các điểm chính, hãy tải đơn đăng ký nhé!'
+      }
+    };
+
+    let currentLang = 'zh';
+    let currentCategory = 'all';
+    let currentSlide = 0;
+    let carouselTimer = null;
+
+    // 投籃機問答彩蛋狀態
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let isShooting = false;
+
+    function getForm9Name() {
+      const f9 = formsData.find(f => f.id === 'form-9');
+      return f9 ? f9.name[currentLang] : '朝陽科技大學住宿生生活自治會幹部甄選報名表';
+    }
+
+    // 渲染表單區塊
+    function renderForms() {
+      const container = document.getElementById('formsContainer');
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const t = i18n[currentLang];
+
+      const categories = [
+        { key: 'oncampus', title: t.sectionOnCampus },
+        { key: 'offcampus', title: t.sectionOffCampus },
+        { key: 'other', title: t.sectionOther }
+      ];
+
+      let html = '';
+      let totalVisible = 0;
+
+      categories.forEach(cat => {
+        if (currentCategory !== 'all' && currentCategory !== cat.key) return;
+
+        const items = formsData.filter(item => {
+          if (item.category !== cat.key) return false;
+          if (!keyword) return true;
+          return (
+            item.name.zh.toLowerCase().includes(keyword) ||
+            item.name.en.toLowerCase().includes(keyword) ||
+            item.name.vi.toLowerCase().includes(keyword)
+          );
+        });
+
+        if (items.length === 0) return;
+        totalVisible += items.length;
+
+        html += `
+          <section class="form-section">
+            <div class="section-banner">
+              <h2>${cat.title}</h2>
+              <span class="section-count">${items.length}</span>
+            </div>
+            <div class="table-responsive">
+              <table class="forms-table">
+                <thead>
+                  <tr>
+                    <th class="col-name">${t.thFormName}</th>
+                    <th class="col-file">${t.thWordFile}</th>
+                    <th class="col-file">${t.thPdfFile}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${items.map(item => {
+                    const pdfBtnHtml = item.pdfUrl
+                      ? (item.isEasterEgg
+                          ? `<button type="button" class="btn-file btn-pdf btn-egg-trigger" onclick="openQuizModal()">PDF</button>`
+                          : `<a href="${item.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-file btn-pdf" onclick="showToast('${item.name[currentLang].replace(/'/g, "\\'")}', 'PDF')">PDF</a>`)
+                      : `<span class="empty-dash">—</span>`;
+
+                    return `
+                      <tr id="${item.id}">
+                        <td class="cell-name">${item.name[currentLang]}</td>
+                        <td class="cell-action" data-label="${t.thWordFile}">
+                          ${item.docUrl
+                            ? `<a href="${item.docUrl}" target="_blank" rel="noopener noreferrer" class="btn-file btn-doc" onclick="showToast('${item.name[currentLang].replace(/'/g, "\\'")}', '${item.docType}')">${item.docType}</a>`
+                            : `<span class="empty-dash">—</span>`
+                          }
+                        </td>
+                        <td class="cell-action" data-label="${t.thPdfFile}">
+                          ${pdfBtnHtml}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+      document.getElementById('emptyState').style.display = totalVisible === 0 ? 'block' : 'none';
+    }
+
+    // =========================================================
+    // 投籃機選答案彩蛋控制邏輯
+    // =========================================================
+    function openQuizModal() {
+      const modal = document.getElementById('quizModal');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      startQuiz();
+    }
+
+    function closeQuizModal() {
+      const modal = document.getElementById('quizModal');
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function startQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      isShooting = false;
+      document.getElementById('quizBody').style.display = 'block';
+      document.getElementById('quizResultBody').style.display = 'none';
+      renderQuizQuestion();
+    }
+
+    function resetBasketballPosition() {
+      const ball = document.getElementById('basketball');
+      if (!ball) return;
+      ball.style.transition = 'none';
+      ball.style.transform = 'translate(0px, 0px) scale(1) rotate(0deg)';
+      ball.style.opacity = '1';
+      ball.classList.remove('is-flying');
+    }
+
+    function renderQuizQuestion() {
+      const t = i18n[currentLang];
+      const q = quizData[quizIndex];
+      const total = quizData.length;
+      const letters = ['A', 'B', 'C'];
+      quizAnswered = false;
+      isShooting = false;
+
+      document.getElementById('quizProgressText').textContent = t.quizProgressFmt(quizIndex + 1, total);
+      document.getElementById('quizScoreText').textContent = t.quizScoreFmt(quizScore);
+      document.getElementById('quizProgressFill').style.width = `${((quizIndex + 1) / total) * 100}%`;
+
+      document.getElementById('quizCategoryTag').textContent = q.category[currentLang];
+      document.getElementById('quizQuestionText').textContent = q.question[currentLang];
+      document.getElementById('launchHint').textContent = t.shootHint;
+
+      const hoopsRow = document.getElementById('hoopsRow');
+      hoopsRow.innerHTML = q.options[currentLang].map((opt, idx) => `
+        <button type="button" class="hoop-card" data-hoop-idx="${idx}" onclick="shootToHoop(${idx})">
+          <div class="backboard">
+            <span class="hoop-letter">${letters[idx]}</span>
+            <div class="backboard-square"></div>
+            <div class="hoop-text">${opt}</div>
+          </div>
+          <div class="rim-assembly">
+            <div class="rim-orange"></div>
+            <div class="net-mesh"></div>
+          </div>
+        </button>
+      `).join('');
+
+      resetBasketballPosition();
+      document.getElementById('quizFeedback').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+    }
+
+    // 執行投籃拋物線動畫並判定得分
+    function shootToHoop(selectedIdx) {
+      if (quizAnswered || isShooting) return;
+      isShooting = true;
+
+      const ball = document.getElementById('basketball');
+      const hoopCards = document.querySelectorAll('.hoop-card');
+      const targetCard = hoopCards[selectedIdx];
+      const rimEl = targetCard.querySelector('.rim-orange');
+
+      const ballRect = ball.getBoundingClientRect();
+      const rimRect = rimEl.getBoundingClientRect();
+
+      const deltaX = (rimRect.left + rimRect.width / 2) - (ballRect.left + ballRect.width / 2);
+      const deltaY = (rimRect.top + rimRect.height / 2) - (ballRect.top + ballRect.height / 2);
+
+      // 第一階段：向上拋出飛向籃框
+      ball.classList.add('is-flying');
+      ball.style.transition = 'transform 0.48s cubic-bezier(0.2, 0.85, 0.35, 1)';
+      ball.style.transform = `translate(${deltaX}px, ${deltaY - 12}px) scale(0.62) rotate(360deg)`;
+
+      setTimeout(() => {
+        const q = quizData[quizIndex];
+        const isCorrect = selectedIdx === q.answer;
+
+        if (isCorrect) {
+          // 進球：籃球穿過籃網下墜＋籃網晃動
+          targetCard.classList.add('swish-anim');
+          ball.style.transition = 'transform 0.28s ease-in, opacity 0.28s ease-in';
+          ball.style.transform = `translate(${deltaX}px, ${deltaY + 34}px) scale(0.55) rotate(520deg)`;
+          ball.style.opacity = '0.25';
+        } else {
+          // 沒進：打鐵彈開
+          targetCard.classList.add('miss-anim');
+          const bounceDir = deltaX >= 0 ? 36 : -36;
+          ball.style.transition = 'transform 0.32s ease-out, opacity 0.32s ease-out';
+          ball.style.transform = `translate(${deltaX + bounceDir}px, ${deltaY + 26}px) scale(0.6) rotate(480deg)`;
+          ball.style.opacity = '0.35';
+        }
+
+        setTimeout(() => {
+          finalizeHoopAnswer(selectedIdx);
+        }, 260);
+      }, 460);
+    }
+
+    function finalizeHoopAnswer(selectedIdx) {
+      quizAnswered = true;
+      isShooting = false;
+
+      const t = i18n[currentLang];
+      const q = quizData[quizIndex];
+      const isCorrect = selectedIdx === q.answer;
+
+      document.getElementById('launchHint').textContent = t.shootDoneHint;
+
+      if (isCorrect) {
+        quizScore += 20;
+        document.getElementById('quizScoreText').textContent = t.quizScoreFmt(quizScore);
+      }
+
+      const hoopCards = document.querySelectorAll('.hoop-card');
+      hoopCards.forEach((card, idx) => {
+        card.disabled = true;
+        if (idx === q.answer) {
+          card.classList.add('is-correct-hoop');
+        } else if (idx === selectedIdx && !isCorrect) {
+          card.classList.add('is-wrong-hoop');
+        }
+      });
+
+      const feedbackEl = document.getElementById('quizFeedback');
+      feedbackEl.className = `quiz-feedback ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+      document.getElementById('quizFeedbackTitle').textContent = isCorrect ? t.quizCorrectTitle : t.quizWrongTitle;
+      document.getElementById('quizFeedbackDesc').textContent = q.explanation[currentLang];
+      feedbackEl.style.display = 'block';
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.textContent = (quizIndex < quizData.length - 1) ? t.quizNextBtn : t.quizSeeResultBtn;
+      nextBtn.style.display = 'inline-flex';
+    }
+
+    function nextQuizQuestion() {
+      if (quizIndex < quizData.length - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const t = i18n[currentLang];
+      document.getElementById('quizBody').style.display = 'none';
+      document.getElementById('quizResultBody').style.display = 'block';
+
+      let medal = '🏆';
+      let rank = t.rankHigh;
+      let comment = t.commentHigh;
+
+      if (quizScore < 60) {
+        medal = '🌟';
+        rank = t.rankLow;
+        comment = t.commentLow;
+      } else if (quizScore < 100) {
+        medal = '🎖️';
+        rank = t.rankMid;
+        comment = t.commentMid;
+      }
+
+      document.getElementById('resultMedal').textContent = medal;
+      document.getElementById('resultRank').textContent = rank;
+      document.getElementById('resultScore').textContent = t.quizFinalScoreFmt(quizScore);
+      document.getElementById('resultComment').textContent = comment;
+    }
+
+    // 支援按住籃球拖曳甩向任一籃框投籃
+    function initBasketballDrag() {
+      const ball = document.getElementById('basketball');
+      if (!ball) return;
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      const onPointerDown = (e) => {
+        if (quizAnswered || isShooting) return;
+        dragging = true;
+        const pt = e.touches ? e.touches[0] : e;
+        startX = pt.clientX;
+        startY = pt.clientY;
+        ball.style.transition = 'none';
+        ball.classList.add('is-grabbed');
+      };
+
+      const onPointerMove = (e) => {
+        if (!dragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - startX;
+        const dy = pt.clientY - startY;
+        ball.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
+
+        // 預覽瞄準到的籃框高亮
+        const hoops = document.querySelectorAll('.hoop-card');
+        hoops.forEach(h => h.classList.remove('aim-hover'));
+        if (dy < -25) {
+          const targetIdx = getClosestHoopIndex(pt.clientX);
+          if (hoops[targetIdx]) hoops[targetIdx].classList.add('aim-hover');
+        }
+      };
+
+      const onPointerUp = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        ball.classList.remove('is-grabbed');
+
+        const hoops = document.querySelectorAll('.hoop-card');
+        hoops.forEach(h => h.classList.remove('aim-hover'));
+
+        const pt = e.changedTouches ? e.changedTouches[0] : e;
+        const dy = pt.clientY - startY;
+
+        // 只要往上甩超過 35px，就自動依水平位置投進對應的 A/B/C 籃框
+        if (dy < -35) {
+          const targetIdx = getClosestHoopIndex(pt.clientX);
+          shootToHoop(targetIdx);
+        } else {
+          ball.style.transition = 'transform 0.25s ease';
+          ball.style.transform = 'translate(0px, 0px) scale(1)';
+        }
+      };
+
+      ball.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      ball.addEventListener('touchstart', onPointerDown, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: true });
+      window.addEventListener('touchend', onPointerUp);
+    }
+
+    function getClosestHoopIndex(clientX) {
+      const hoops = document.querySelectorAll('.hoop-card');
+      let bestIdx = 1;
+      let minDist = Infinity;
+      hoops.forEach((h, idx) => {
+        const rect = h.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const dist = Math.abs(clientX - centerX);
+        if (dist < minDist) {
+          minDist = dist;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    // 切換語言
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant-TW' : lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const t = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key]) el.placeholder = t[key];
+      });
+
+      renderForms();
+
+      if (document.getElementById('quizModal').classList.contains('open')) {
+        if (document.getElementById('quizBody').style.display !== 'none') {
+          renderQuizQuestion();
+        } else {
+          showQuizResult();
+        }
+      }
+    }
+
+    // 分類篩選
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.cat === cat);
+      });
+      renderForms();
+    }
+
+    function applyFilters() {
+      renderForms();
+    }
+
+    // 輪播跳轉至對應表單並高亮
+    function jumpToForm(formId) {
+      filterCategory('all');
+      document.getElementById('searchInput').value = '';
+      renderForms();
+
+      setTimeout(() => {
+        const row = document.getElementById(formId);
+        if (row) {
+          row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          row.classList.remove('row-highlight');
+          void row.offsetWidth;
+          row.classList.add('row-highlight');
+        }
+      }, 60);
+    }
+
+    // 輪播控制
+    function updateCarousel() {
+      const slides = document.querySelectorAll('.carousel-slide');
+      const dots = document.querySelectorAll('.carousel-dot');
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === currentSlide));
+    }
+
+    function nextSlide() {
+      const total = document.querySelectorAll('.carousel-slide').length;
+      currentSlide = (currentSlide + 1) % total;
+      updateCarousel();
+      resetCarouselTimer();
+    }
+
+    function prevSlide() {
+      const total = document.querySelectorAll('.carousel-slide').length;
+      currentSlide = (currentSlide - 1 + total) % total;
+      updateCarousel();
+      resetCarouselTimer();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateCarousel();
+      resetCarouselTimer();
+    }
+
+    function startCarouselTimer() {
+      carouselTimer = setInterval(() => {
+        const total = document.querySelectorAll('.carousel-slide').length;
+        currentSlide = (currentSlide + 1) % total;
+        updateCarousel();
+      }, 5000);
+    }
+
+    function resetCarouselTimer() {
+      clearInterval(carouselTimer);
+      startCarouselTimer();
+    }
+
+    // 下載 Toast 提示
+    let toastTimeout = null;
+    function showToast(formName, fileType) {
+      const toast = document.getElementById('toast');
+      const prefix = i18n[currentLang].toastDownload;
+      toast.textContent = `${prefix}${formName} (${fileType})`;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    function scrollToTop(e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      renderForms();
+      startCarouselTimer();
+      initBasketballDrag();
+
+      const carouselEl = document.querySelector('.hero-carousel');
+      carouselEl.addEventListener('mouseenter', () => clearInterval(carouselTimer));
+      carouselEl.addEventListener('mouseleave', () => startCarouselTimer());
+
+      document.getElementById('quizModal').addEventListener('click', e => {
+        if (e.target.id === 'quizModal') closeQuizModal();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeQuizModal();
+      });
+
+      let touchStartX = 0;
+      carouselEl.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      carouselEl.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          diff < 0 ? nextSlide() : prevSlide();
+        }
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>

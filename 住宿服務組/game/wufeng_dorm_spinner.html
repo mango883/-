@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宿舍小知識轉盤／今日幸運籤 - 霧峰晚餐救星</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFF9F0',
+                        caramel: '#E07A5F',
+                        'caramel-dark': '#C46046',
+                        sage: '#81B29A',
+                        'sage-dark': '#5F8D77',
+                        honey: '#F2CC8F',
+                        espresso: '#3D405B',
+                        parchment: '#F4EAE0'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自訂背景點點手帳紋理 */
+        body {
+            background-color: #FFF9F0;
+            background-image: radial-gradient(#E8DCCB 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #3D405B;
+            overflow-x: hidden;
+        }
+
+        /* 軟萌陰影與卡片質感 */
+        .notebook-card {
+            box-shadow: 0 10px 25px -5px rgba(61, 64, 91, 0.08), 0 8px 10px -6px rgba(61, 64, 91, 0.04);
+            border: 2px solid #F0E6D8;
+        }
+
+        .btn-bounce {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-bounce:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+        }
+        .btn-bounce:active:not(:disabled) {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* 籤筒搖晃動畫 */
+        @keyframes shakeCylinder {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            15% { transform: rotate(-10deg) translateY(-4px); }
+            30% { transform: rotate(10deg) translateY(-2px); }
+            45% { transform: rotate(-8deg) translateY(-5px); }
+            60% { transform: rotate(8deg) translateY(-2px); }
+            75% { transform: rotate(-4deg) translateY(-3px); }
+            90% { transform: rotate(4deg) translateY(0); }
+        }
+        .animate-shake {
+            animation: shakeCylinder 0.8s ease-in-out;
+        }
+
+        /* 結果彈出動畫 */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop-in {
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* 紙花畫布覆蓋層 */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* 滾動條美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8C7B2;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-6 px-4 sm:px-6">
+
+    <!-- 慶祝紙花畫布 -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- 主容器 -->
+    <div class="w-full max-w-2xl mx-auto">
+        
+        <!-- 頂部標題與音效開關 -->
+        <header class="relative text-center mb-6 pt-2">
+            <!-- 音效切換按鈕 -->
+            <button id="soundToggleBtn" 
+                    class="absolute right-0 top-0 p-2.5 rounded-full bg-white border-2 border-parchment text-espresso hover:bg-honey/30 transition shadow-sm flex items-center gap-1 text-xs font-bold"
+                    title="開啟/關閉音效" aria-label="開啟或關閉音效">
+                <span id="soundIcon">🔊</span>
+                <span class="hidden sm:inline" id="soundLabel">音效開</span>
+            </button>
+
+            <div class="inline-block bg-honey/40 text-caramel-dark text-xs font-bold px-3 py-1 rounded-full mb-2 tracking-wider border border-honey">
+                🏠 宿舍生活手帳
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black text-espresso tracking-tight mb-2">
+                宿舍小知識轉盤／今日幸運籤
+            </h1>
+            <p class="text-sm sm:text-base text-espresso/75 font-medium">
+                霧峰晚餐救星 ＆ 每日宿舍靈感
+            </p>
+        </header>
+
+        <!-- 雙模式切換分頁 (Tabs) -->
+        <div class="flex p-1.5 bg-parchment/80 rounded-2xl mb-6 border border-[#E6D7C3] shadow-inner">
+            <button id="tabDinner" onclick="switchTab('dinner')"
+                    class="flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-white text-caramel shadow-sm">
+                <span>🍜</span> 霧峰晚餐轉盤
+            </button>
+            <button id="tabFortune" onclick="switchTab('fortune')"
+                    class="flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 text-espresso/70 hover:text-espresso">
+                <span>🎋</span> 宿舍小知識＆幸運籤
+            </button>
+        </div>
+
+        <!-- ==================== 分頁一：霧峰晚餐轉盤 ==================== -->
+        <main id="sectionDinner" class="space-y-6">
+            <div class="notebook-card bg-white rounded-3xl p-5 sm:p-8 flex flex-col items-center relative overflow-hidden">
+                <!-- 裝飾性膠帶 -->
+                <div class="w-24 h-6 bg-sage/30 -rotate-3 absolute -top-2 left-8 rounded-sm"></div>
+                <div class="w-24 h-6 bg-honey/40 rotate-2 absolute -top-2 right-8 rounded-sm"></div>
+
+                <!-- 轉盤區域 -->
+                <div class="relative w-full max-w-[340px] sm:max-w-[380px] aspect-square my-2 flex items-center justify-center">
+                    <!-- 可愛指針 (SVG) -->
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-md pointer-events-none">
+                        <svg width="42" height="48" viewBox="0 0 42 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 46L5 14C3.5 11 5.5 6 10 6H32C36.5 6 38.5 11 37 14L21 46Z" fill="#E07A5F" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+                            <circle cx="21" cy="14" r="5" fill="#FFF9F0"/>
+                        </svg>
+                    </div>
+
+                    <!-- 轉盤 Canvas -->
+                    <canvas id="wheelCanvas" class="w-full h-full rounded-full shadow-lg border-4 border-white"></canvas>
+
+                    <!-- 中央圓形按鈕 -->
+                    <button id="spinBtnCenter" onclick="spinWheel()"
+                            class="btn-bounce absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-caramel hover:bg-caramel-dark text-white font-black text-sm sm:text-base border-4 border-white shadow-xl flex flex-col items-center justify-center z-10 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed">
+                        <span class="text-lg leading-none mb-0.5">GO!</span>
+                        <span class="text-xs tracking-widest">轉動</span>
+                    </button>
+                </div>
+
+                <!-- 醒目的開始按鈕 -->
+                <button id="spinBtnBottom" onclick="spinWheel()"
+                        class="btn-bounce mt-4 w-full sm:w-auto px-10 py-3.5 rounded-2xl bg-caramel hover:bg-caramel-dark text-white font-bold text-lg shadow-lg shadow-caramel/30 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                    <span>🎲</span> 開始轉動！決定今晚吃什麼
+                </button>
+            </div>
+
+            <!-- 可收合的「編輯轉盤選項」區塊 -->
+            <div class="notebook-card bg-white rounded-3xl overflow-hidden">
+                <button onclick="toggleEditor()" 
+                        class="w-full px-6 py-4 flex items-center justify-between bg-parchment/40 hover:bg-parchment/70 transition text-left">
+                    <div class="flex items-center gap-2.5 font-bold text-espresso">
+                        <span class="text-lg">✏️</span>
+                        <span>編輯轉盤選項</span>
+                        <span id="itemCountBadge" class="text-xs bg-sage/20 text-sage-dark px-2.5 py-0.5 rounded-full font-bold">10 項</span>
+                    </div>
+                    <span id="editorArrow" class="text-espresso/60 transition-transform duration-300">▼</span>
+                </button>
+                
+                <div id="editorContent" class="hidden border-t border-parchment p-5 sm:p-6 space-y-4">
+                    <!-- 新增表單 -->
+                    <form onsubmit="addOption(event)" class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="newOptionInput" maxlength="16" placeholder="輸入霧峰美食（例如：木柵路豆花）"
+                               class="flex-1 px-4 py-2.5 rounded-xl border-2 border-parchment focus:border-sage focus:outline-none text-sm font-medium bg-cream/50">
+                        <button type="submit" 
+                                class="btn-bounce px-5 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white font-bold text-sm shadow-sm whitespace-nowrap">
+                            ＋ 新增選項
+                        </button>
+                    </form>
+                    <p id="editorMsg" class="text-xs text-caramel hidden font-medium"></p>
+
+                    <!-- 選項標籤列表 -->
+                    <div id="optionsList" class="flex flex-wrap gap-2 pt-1">
+                        <!-- 由 JS 動態生成 -->
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-parchment/60">
+                        <button onclick="resetDefaultOptions()" class="text-xs text-espresso/60 hover:text-caramel underline font-medium">
+                            還原預設霧峰美食清單
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== 分頁二：宿舍小知識＆今日幸運籤 ==================== -->
+        <section id="sectionFortune" class="hidden space-y-6">
+            <div class="notebook-card bg-white rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center relative overflow-hidden">
+                <!-- 裝飾性膠帶 -->
+                <div class="w-24 h-6 bg-caramel/25 rotate-2 absolute -top-2 left-10 rounded-sm"></div>
+                <div class="w-24 h-6 bg-sage/30 -rotate-3 absolute -top-2 right-10 rounded-sm"></div>
+
+                <h2 class="text-xl sm:text-2xl font-black text-espresso mb-2">今日宿舍幸運籤筒</h2>
+                <p class="text-sm text-espresso/70 mb-6 max-w-md">
+                    搖一搖籤筒，看看今天的幸運指數、幸運色，順便學一個實用的宿舍生活小撇步！
+                </p>
+
+                <!-- 可愛籤筒 SVG -->
+                <div id="cylinderWrapper" class="my-2 cursor-pointer transition-transform hover:scale-105" onclick="drawFortune()">
+                    <svg width="150" height="170" viewBox="0 0 150 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 露出的籤條 -->
+                        <g transform="rotate(-12 50 55)">
+                            <rect x="44" y="18" width="12" height="55" rx="4" fill="#F2CC8F" stroke="#D4A359" stroke-width="2"/>
+                            <rect x="44" y="18" width="12" height="14" rx="2" fill="#E07A5F"/>
+                        </g>
+                        <g transform="rotate(6 78 55)">
+                            <rect x="70" y="10" width="12" height="60" rx="4" fill="#F4EAE0" stroke="#CBB69D" stroke-width="2"/>
+                            <rect x="70" y="10" width="12" height="14" rx="2" fill="#E07A5F"/>
+                        </g>
+                        <g transform="rotate(18 100 60)">
+                            <rect x="92" y="22" width="12" height="50" rx="4" fill="#F2CC8F" stroke="#D4A359" stroke-width="2"/>
+                            <rect x="92" y="22" width="12" height="14" rx="2" fill="#81B29A"/>
+                        </g>
+                        <!-- 籤筒本體 -->
+                        <path d="M35 60H115L108 150C107.5 156 102.5 160 96.5 160H53.5C47.5 160 42.5 156 42 150L35 60Z" fill="#E07A5F" stroke="#B8563D" stroke-width="3"/>
+                        <!-- 籤筒口橢圓 -->
+                        <ellipse cx="75" cy="60" rx="40" ry="10" fill="#B8563D" stroke="#9B432C" stroke-width="2"/>
+                        <!-- 裝飾紅紙標籤 -->
+                        <rect x="52" y="82" width="46" height="52" rx="8" fill="#FFF9F0" stroke="#F2CC8F" stroke-width="2.5"/>
+                        <text x="75" y="114" text-anchor="middle" fill="#E07A5F" font-size="22" font-weight="900" font-family="Noto Sans TC">吉</text>
+                        <!-- 底部金邊 -->
+                        <path d="M40.5 138C40.5 138 55 144 75 144C95 144 109.5 138 109.5 138" stroke="#F2CC8F" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- 抽籤按鈕 -->
+                <button id="drawFortuneBtn" onclick="drawFortune()"
+                        class="btn-bounce mt-4 w-full sm:w-auto px-10 py-3.5 rounded-2xl bg-sage hover:bg-sage-dark text-white font-bold text-lg shadow-lg shadow-sage/30 flex items-center justify-center gap-2 disabled:opacity-60">
+                    <span>✨</span> 抽一支今日幸運籤
+                </button>
+
+                <!-- 抽籤結果卡片 -->
+                <div id="fortuneResultCard" class="hidden w-full mt-8 text-left bg-cream rounded-2xl border-2 border-honey p-5 sm:p-6 shadow-md animate-pop-in">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-honey pb-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span id="fortuneBadge" class="inline-block px-4 py-1.5 rounded-xl bg-caramel text-white font-black text-xl tracking-widest shadow-sm">大吉</span>
+                            <div>
+                                <div class="text-xs text-espresso/60 font-bold">今日幸運指數</div>
+                                <div id="fortuneStars" class="text-lg tracking-wider text-amber-400">★★★★★</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="bg-white px-3 py-1.5 rounded-xl border border-parchment text-center">
+                                <div class="text-[11px] text-espresso/60 font-bold">幸運色</div>
+                                <div id="fortuneColor" class="text-sm font-bold text-espresso flex items-center gap-1.5 justify-center">
+                                    <span id="fortuneColorDot" class="w-3 h-3 rounded-full inline-block border border-black/10"></span>
+                                    <span>奶油白</span>
+                                </div>
+                            </div>
+                            <div class="bg-white px-3 py-1.5 rounded-xl border border-parchment text-center">
+                                <div class="text-[11px] text-espresso/60 font-bold">幸運數字</div>
+                                <div id="fortuneNumber" class="text-sm font-black text-caramel">7</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 籤詩短語 -->
+                    <div class="mb-4">
+                        <div class="text-xs font-bold text-sage-dark mb-1 flex items-center gap-1">
+                            <span>📜</span> 今日籤詩短語
+                        </div>
+                        <p id="fortuneQuote" class="text-base sm:text-lg font-bold text-espresso leading-relaxed">
+                            「今天的風特別溫柔，去吃頓好料的，靈感自然會來報到。」
+                        </p>
+                    </div>
+
+                    <!-- 宿舍小知識 -->
+                    <div class="bg-white rounded-xl p-4 border border-sage/30 flex items-start gap-3">
+                        <div class="text-2xl mt-0.5">💡</div>
+                        <div>
+                            <div class="text-xs font-bold text-sage-dark mb-0.5">今日宿舍小知識</div>
+                            <p id="fortuneTip" class="text-sm text-espresso/85 leading-relaxed font-medium">
+                                除濕機放在房間中央、並與牆壁保持 30 公分以上距離，除濕效果最好喔！
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 頁尾 -->
+        <footer class="text-center mt-8 pb-4 text-xs text-espresso/50 font-medium">
+            <p>專為霧峰大學生打造的晚餐救星 ＆ 宿舍靈感小遊戲 ✨</p>
+        </footer>
+    </div>
+
+    <!-- ==================== 轉盤結果彈窗 (Modal) ==================== -->
+    <div id="resultModal" class="fixed inset-0 bg-espresso/50 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl border-4 border-white shadow-2xl max-w-sm w-full p-6 sm:p-7 text-center relative animate-pop-in">
+            <!-- 關閉按鈕 -->
+            <button onclick="closeResultModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-parchment/80 hover:bg-parchment text-espresso/70 flex items-center justify-center font-bold">
+                ✕
+            </button>
+
+            <div class="text-4xl mb-2">🎉</div>
+            <div class="text-xs font-bold text-sage-dark tracking-widest uppercase mb-1">今晚就決定是你了！</div>
+            <h3 id="modalResultTitle" class="text-2xl sm:text-3xl font-black text-caramel my-3 leading-snug">
+                樹仁路滷味
+            </h3>
+            <div class="bg-white rounded-2xl p-4 border border-parchment mb-6 shadow-sm">
+                <p id="modalResultComment" class="text-sm sm:text-base text-espresso/85 font-medium leading-relaxed">
+                    今天就是要吃熱呼呼的，多夾一份王子麵吧！
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+                <button onclick="closeResultModal(); spinWheel();"
+                        class="btn-bounce w-full py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-white font-bold shadow-md shadow-caramel/30">
+                    🔄 不滿意？再轉一次
+                </button>
+                <button onclick="closeResultModal()"
+                        class="w-full py-2.5 rounded-xl bg-parchment/70 hover:bg-parchment text-espresso font-bold text-sm">
+                    太好了，準備出門！
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 音效引擎 (Web Audio API，無須外部音檔) ====================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playTickSound() {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.04);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.045);
+            } catch (e) {}
+        }
+
+        function playWinSound() {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    const startTime = audioCtx.currentTime + i * 0.1;
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    gain.gain.setValueAtTime(0.12, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + 0.36);
+                });
+            } catch (e) {}
+        }
+
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundLabel').textContent = soundEnabled ? '音效開' : '靜音';
+            if (soundEnabled) {
+                initAudio();
+                playTickSound();
+            }
+        });
+
+        // ==================== 分頁切換 ====================
+        function switchTab(tab) {
+            const tabDinner = document.getElementById('tabDinner');
+            const tabFortune = document.getElementById('tabFortune');
+            const secDinner = document.getElementById('sectionDinner');
+            const secFortune = document.getElementById('sectionFortune');
+
+            if (tab === 'dinner') {
+                secDinner.classList.remove('hidden');
+                secFortune.classList.add('hidden');
+                tabDinner.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-white text-caramel shadow-sm";
+                tabFortune.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 text-espresso/70 hover:text-espresso";
+            } else {
+                secDinner.classList.add('hidden');
+                secFortune.classList.remove('hidden');
+                tabFortune.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 bg-white text-sage-dark shadow-sm";
+                tabDinner.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 text-espresso/70 hover:text-espresso";
+            }
+        }
+
+        // ==================== 霧峰美食轉盤資料與邏輯 ====================
+        const DEFAULT_OPTIONS = [
+            "樹仁路滷味",
+            "霧峰羊肉爐/當歸鴨",
+            "老牌牛肉麵",
+            "樹仁商圈鹹酥雞",
+            "霧峰市場炒麵/肉燥飯",
+            "巷口水餃/酸辣湯",
+            "學區平價鐵板燒",
+            "南陽路義大利麵",
+            "宿舍泡麵加蛋（省錢王）",
+            "朝陽/亞大周邊便當"
+        ];
+
+        const FOOD_COMMENTS = {
+            "樹仁路滷味": "今天就是要吃熱呼呼的，記得多夾一份王子麵和青菜！",
+            "霧峰羊肉爐/當歸鴨": "補一下身體，喝完暖呼呼的湯明天早八更有精神！",
+            "老牌牛肉麵": "濃郁湯頭配上大塊牛肉，今晚對自己好一點！",
+            "樹仁商圈鹹酥雞": "減肥是明天的事，今晚就讓九層塔香氣療癒你吧！",
+            "霧峰市場炒麵/肉燥飯": "淋上東泉辣椒醬，這就是最道地的霧峰幸福滋味！",
+            "巷口水餃/酸辣湯": "經典不敗的組合，簡單飽足又省荷包～",
+            "學區平價鐵板燒": "高麗菜和豆芽菜續起來，白飯殺手非它莫屬！",
+            "南陽路義大利麵": "換換異國口味，順便跟室友聊天放鬆一下吧！",
+            "宿舍泡麵加蛋（省錢王）": "月底救星登場！記得加顆蛋和起司片，直接升級五星級！",
+            "朝陽/亞大周邊便當": "三菜一主菜營養均衡，吃飽才有力氣趕報告！"
+        };
+
+        const GENERIC_COMMENTS = [
+            "今天的直覺告訴你，吃這家準沒錯！",
+            "好久沒吃了對吧？快揪室友一起去！",
+            "吃飽喝足，今晚一定會有好事發生✨",
+            "美食當前，一切煩惱先拋到腦後吧！"
+        ];
+
+        // 柔和可愛的暖色系轉盤配色
+        const SLICE_COLORS = [
+            '#F2CC8F', '#E8A598', '#A8CBB7', '#F4DFC8', '#E6B8A2',
+            '#B5CBE0', '#F5D6A8', '#D8B4A0', '#B8D4BE', '#F2C1B6'
+        ];
+
+        let options = [...DEFAULT_OPTIONS];
+        let currentAngle = 0; // 弧度
+        let isSpinning = false;
+        let lastSliceIndex = -1;
+
+        const wheelCanvas = document.getElementById('wheelCanvas');
+        const ctx = wheelCanvas.getContext('2d');
+
+        // 調整 Canvas 解析度 (支援高 DPI 螢幕)
+        function resizeWheelCanvas() {
+            const container = wheelCanvas.parentElement;
+            const size = container.clientWidth || 340;
+            const dpr = window.devicePixelRatio || 1;
+            wheelCanvas.width = size * dpr;
+            wheelCanvas.height = size * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawWheel(size);
+        }
+
+        function drawWheel(size = wheelCanvas.clientWidth || 340) {
+            const center = size / 2;
+            const radius = center - 6;
+            const count = options.length;
+            if (count === 0) return;
+
+            const arc = (Math.PI * 2) / count;
+            ctx.clearRect(0, 0, size, size);
+
+            // 繪製每個扇形
+            for (let i = 0; i < count; i++) {
+                const startAngle = currentAngle + i * arc;
+                const endAngle = startAngle + arc;
+
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                // 繪製文字
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(startAngle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#3D405B';
+
+                // 依選項數量與長度微調字體大小
+                const fontSize = count > 12 ? 11 : (size < 320 ? 12 : 13.5);
+                ctx.font = `700 ${fontSize}px "Noto Sans TC", sans-serif`;
+
+                let text = options[i];
+                if (text.length > 9) {
+                    text = text.substring(0, 8) + '…';
+                }
+                ctx.fillText(text, radius - 18, 0);
+                ctx.restore();
+            }
+
+            // 外框裝飾點點
+            ctx.beginPath();
+            ctx.arc(center, center, radius, 0, Math.PI * 2);
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = '#FFF9F0';
+            ctx.stroke();
+        }
+
+        function spinWheel() {
+            if (isSpinning || options.length === 0) return;
+            initAudio();
+            isSpinning = true;
+
+            const btnCenter = document.getElementById('spinBtnCenter');
+            const btnBottom = document.getElementById('spinBtnBottom');
+            btnCenter.disabled = true;
+            btnBottom.disabled = true;
+
+            const duration = 3800; // 3.8 秒
+            const startAngle = currentAngle;
+            // 隨機旋轉 5~8 圈加上隨機偏移量
+            const extraSpins = 5 + Math.random() * 3;
+            const totalRotation = extraSpins * Math.PI * 2 + Math.random() * Math.PI * 2;
+            const startTime = performance.now();
+            const size = wheelCanvas.clientWidth || 340;
+            const arc = (Math.PI * 2) / options.length;
+
+            // Easing 函式 (easeOutCubic，平順減速)
+            function easeOutCubic(t) {
+                return 1 - Math.pow(1 - t, 3);
+            }
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = easeOutCubic(progress);
+
+                currentAngle = startAngle + totalRotation * eased;
+                drawWheel(size);
+
+                // 計算目前指針(上方 -90度 / -PI/2)所指的扇形索引，用於觸發喀噠聲
+                const normalizedPointer = ((-Math.PI / 2 - currentAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+                const currentIndex = Math.floor(normalizedPointer / arc) % options.length;
+                if (currentIndex !== lastSliceIndex) {
+                    playTickSound();
+                    lastSliceIndex = currentIndex;
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    btnCenter.disabled = false;
+                    btnBottom.disabled = false;
+
+                    // 精準計算最終結果
+                    const finalIndex = Math.floor(normalizedPointer / arc) % options.length;
+                    const winner = options[finalIndex];
+                    showResultModal(winner);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function showResultModal(winner) {
+            playWinSound();
+            launchConfetti();
+
+            document.getElementById('modalResultTitle').textContent = winner;
+            const comment = FOOD_COMMENTS[winner] || GENERIC_COMMENTS[Math.floor(Math.random() * GENERIC_COMMENTS.length)];
+            document.getElementById('modalResultComment').textContent = comment;
+
+            const modal = document.getElementById('resultModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResultModal() {
+            const modal = document.getElementById('resultModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== 自訂選項編輯功能 ====================
+        function toggleEditor() {
+            const content = document.getElementById('editorContent');
+            const arrow = document.getElementById('editorArrow');
+            const isHidden = content.classList.contains('hidden');
+            content.classList.toggle('hidden');
+            arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function renderOptionsList() {
+            const list = document.getElementById('optionsList');
+            const badge = document.getElementById('itemCountBadge');
+            badge.textContent = `${options.length} 項`;
+            list.innerHTML = '';
+
+            options.forEach((opt, index) => {
+                const tag = document.createElement('div');
+                tag.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream border border-parchment text-sm font-medium text-espresso';
+                tag.innerHTML = `
+                    <span>${opt}</span>
+                    <button onclick="removeOption(${index})" class="text-espresso/40 hover:text-caramel font-bold ml-1" title="刪除此項目">✕</button>
+                `;
+                list.appendChild(tag);
+            });
+        }
+
+        function addOption(e) {
+            e.preventDefault();
+            const input = document.getElementById('newOptionInput');
+            const msg = document.getElementById('editorMsg');
+            const val = input.value.trim();
+
+            if (!val) return;
+            if (options.includes(val)) {
+                msg.textContent = '這個美食已經在清單裡囉！';
+                msg.classList.remove('hidden');
+                return;
+            }
+            if (options.length >= 16) {
+                msg.textContent = '轉盤最多支援 16 個選項，先刪掉幾個吧～';
+                msg.classList.remove('hidden');
+                return;
+            }
+
+            msg.classList.add('hidden');
+            options.push(val);
+            input.value = '';
+            renderOptionsList();
+            drawWheel();
+        }
+
+        function removeOption(index) {
+            const msg = document.getElementById('editorMsg');
+            if (options.length <= 2) {
+                msg.textContent = '轉盤至少需要保留 2 個選項才能轉動喔！';
+                msg.classList.remove('hidden');
+                return;
+            }
+            msg.classList.add('hidden');
+            options.splice(index, 1);
+            renderOptionsList();
+            drawWheel();
+        }
+
+        function resetDefaultOptions() {
+            options = [...DEFAULT_OPTIONS];
+            document.getElementById('editorMsg').classList.add('hidden');
+            renderOptionsList();
+            drawWheel();
+        }
+
+        // ==================== 今日幸運籤與宿舍小知識 ====================
+        const FORTUNE_LEVELS = [
+            { level: '大吉', stars: 5, badgeClass: 'bg-caramel' },
+            { level: '中吉', stars: 4, badgeClass: 'bg-sage-dark' },
+            { level: '小吉', stars: 3, badgeClass: 'bg-amber-500' },
+            { level: '平吉', stars: 2, badgeClass: 'bg-slate-400' }
+        ];
+
+        const LUCKY_COLORS = [
+            { name: '奶油白', hex: '#FFF5E1' },
+            { name: '焦糖橘', hex: '#E07A5F' },
+            { name: '鼠尾草綠', hex: '#81B29A' },
+            { name: '暖陽黃', hex: '#F2CC8F' },
+            { name: '寶寶藍', hex: '#A8D0E6' },
+            { name: '芋泥紫', hex: '#C5B4E3' },
+            { name: '草莓牛奶', hex: '#F7CAD0' }
+        ];
+
+        const FORTUNE_QUOTES = [
+            "今天的風特別溫柔，去吃頓好料的，靈感自然會來報到。",
+            "早八不會睡過頭，點名剛好都在你在的時候點！",
+            "室友今晚意外安靜，是個適合好好追劇或讀書的夜晚。",
+            "把煩惱交給轉盤，今晚的你只需要負責開心吃晚餐。",
+            "小確幸正在路上，也許是飲料店剛好買一送一喔！",
+            "今天適合整理一下書桌，好心情會隨著整潔的空間一起回來。"
+        ];
+
+        const DORM_TIPS = [
+            "除濕機放在房間中央、與牆壁保持 30 公分以上距離，搭配電風扇循環效果最好！",
+            "冰箱門邊溫度變化大，牛奶和鮮奶油建議放在冰箱內層中段才不易變質。",
+            "延長線千萬不要「串接」使用，也不要同時插吹風機跟快煮鍋等高功率電器，避免跳電與危險！",
+            "洗完澡順手用刮刀把浴室地板的水刮進排水孔，能大幅減少發霉與潮濕異味。",
+            "衣櫃裡可以放一兩個沒拆封的肥皂或除濕盒，打開衣櫃時衣服會香香的喔！",
+            "睡前將手機充電線稍微遠離床鋪，不僅更安全，也能減少滑手機熬夜的機會。"
+        ];
+
+        let isDrawing = false;
+
+        function drawFortune() {
+            if (isDrawing) return;
+            initAudio();
+            isDrawing = true;
+
+            const wrapper = document.getElementById('cylinderWrapper');
+            const btn = document.getElementById('drawFortuneBtn');
+            const card = document.getElementById('fortuneResultCard');
+
+            btn.disabled = true;
+            card.classList.add('hidden');
+            wrapper.classList.add('animate-shake');
+
+            // 模擬搖晃音效
+            playTickSound();
+            setTimeout(playTickSound, 200);
+            setTimeout(playTickSound, 450);
+
+            setTimeout(() => {
+                wrapper.classList.remove('animate-shake');
+
+                const fortune = FORTUNE_LEVELS[Math.floor(Math.random() * FORTUNE_LEVELS.length)];
+                const color = LUCKY_COLORS[Math.floor(Math.random() * LUCKY_COLORS.length)];
+                const quote = FORTUNE_QUOTES[Math.floor(Math.random() * FORTUNE_QUOTES.length)];
+                const tip = DORM_TIPS[Math.floor(Math.random() * DORM_TIPS.length)];
+                const luckyNum = Math.floor(Math.random() * 99) + 1;
+
+                const badge = document.getElementById('fortuneBadge');
+                badge.textContent = fortune.level;
+                badge.className = `inline-block px-4 py-1.5 rounded-xl text-white font-black text-xl tracking-widest shadow-sm ${fortune.badgeClass}`;
+
+                document.getElementById('fortuneStars').textContent = '★'.repeat(fortune.stars) + '☆'.repeat(5 - fortune.stars);
+                document.getElementById('fortuneColorDot').style.backgroundColor = color.hex;
+                document.getElementById('fortuneColor').lastElementChild.textContent = color.name;
+                document.getElementById('fortuneNumber').textContent = luckyNum;
+                document.getElementById('fortuneQuote').textContent = `「${quote}」`;
+                document.getElementById('fortuneTip').textContent = tip;
+
+                card.classList.remove('hidden');
+                // 重新觸發動畫
+                card.style.animation = 'none';
+                card.offsetHeight; // 觸發 reflow
+                card.style.animation = null;
+
+                playWinSound();
+                if (fortune.level === '大吉') {
+                    launchConfetti();
+                }
+
+                btn.disabled = false;
+                isDrawing = false;
+            }, 850);
+        }
+
+        // ==================== 簡易紙花慶祝特效 ====================
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimating = false;
+
+        function launchConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            confettiParticles = [];
+            const colors = ['#E07A5F', '#81B29A', '#F2CC8F', '#F4EAE0', '#E8A598'];
+
+            for (let i = 0; i < 65; i++) {
+                confettiParticles.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -10 - Math.random() * 100,
+                    w: 6 + Math.random() * 6,
+                    h: 6 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: 2.5 + Math.random() * 4,
+                    angle: Math.random() * Math.PI * 2,
+                    vAngle: (Math.random() - 0.5) * 0.2,
+                    opacity: 1
+                });
+            }
+
+            if (!confettiAnimating) {
+                confettiAnimating = true;
+                updateConfetti();
+            }
+        }
+
+        function updateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let activeCount = 0;
+
+            confettiParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.angle += p.vAngle;
+                if (p.y > confettiCanvas.height - 100) {
+                    p.opacity -= 0.02;
+                }
+                if (p.opacity > 0 && p.y < confettiCanvas.height + 20) {
+                    activeCount++;
+                    cCtx.save();
+                    cCtx.translate(p.x, p.y);
+                    cCtx.rotate(p.angle);
+                    cCtx.globalAlpha = Math.max(0, p.opacity);
+                    cCtx.fillStyle = p.color;
+                    cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    cCtx.restore();
+                }
+            });
+
+            if (activeCount > 0) {
+                requestAnimationFrame(updateConfetti);
+            } else {
+                confettiAnimating = false;
+                cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        // ==================== 初始化 ====================
+        window.addEventListener('resize', () => {
+            resizeWheelCanvas();
+        });
+
+        window.onload = function () {
+            renderOptionsList();
+            resizeWheelCanvas();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>朝陽科技大學 住宿服務組 - 校外賃居與規定</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- 完全獨立的 CSS，不沿用其他頁面 -->
+  <link rel="stylesheet" href="css/house.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. 頂部深海藍導覽列 ==================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="brand-logo">CYUT</div>
+        <div class="brand-text">
+          <span class="brand-unit" id="brandUnit">朝陽科技大學 學生事務處 住宿服務組</span>
+          <h1 class="brand-title" id="brandTitle">住宿服務－校外賃居與規定</h1>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="page-pill">
+          <span class="pill-dot"></span>
+          <span id="pagePillText">校外賃居與規定</span>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" data-lang="zh" onclick="setLanguage('zh')">繁體中文</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+          <button class="lang-btn" data-lang="vi" onclick="setLanguage('vi')">Tiếng Việt</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. 主內容區：置中、左右留白、直式條列排版 ==================== -->
+  <main class="main-container" id="contentSection">
+
+    <!-- 橫向一排四張快速下載圖卡 -->
+    <section class="quick-download-grid" id="quickDownloadGrid" aria-label="快速下載專區"></section>
+
+    <!-- 篩選標籤與搜尋欄 -->
+    <div class="filter-toolbar">
+      <div class="filter-tabs" id="filterTabs"></div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="輸入關鍵字搜尋項目或說明..." oninput="renderList()" />
+      </div>
+    </div>
+
+    <!-- 直式條列清單容器 -->
+    <div id="listContainer"></div>
+
+  </main>
+
+  <!-- ==================== 3. 深海藍雙欄頁尾 ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-contact">
+          <h3 class="footer-col-title" id="footerUnitTitle">朝陽科技大學 ｜ 學生事務處住宿服務組</h3>
+          <p id="footerAddr">地址：413310 台中市霧峰區吉峰東路 168 號</p>
+          <p id="footerTel">電話：886-4-2332-3000 &nbsp;｜&nbsp; 傳真：886-4-2374-2305</p>
+          <p id="footerExt">住宿服務組：分機 5087</p>
+          <p><span id="footerEmailLabel">電子信箱：</span><a href="mailto:stafof@cyut.edu.tw">stafof@cyut.edu.tw</a></p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" id="footerExtGridTitle">校內單位分機</h3>
+          <div class="ext-grid" id="extGrid"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footerCopyright">© 朝陽科技大學 學生事務處住宿服務組</span>
+        <button class="back-top-btn" id="backTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">回到頁面頂端 ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 4. 完整三語資料與互動腳本 ==================== -->
+  <script>
+    let currentLang = "zh";
+    let activeCategory = "all";
+
+    // 橫向四張快速圖卡資料（前三張為網站連結，第四張為 PDF 下載）
+    const quickCards = [
+      {
+        img: "img/h_1.png",
+        url: "https://house.nfu.edu.tw/CYUT",
+        isLink: true,
+        title: {
+          zh: "校外租屋網",
+          en: "Off-Campus Housing Website",
+          vi: "Trang web thuê trọ ngoài trường"
+        },
+        sub: {
+          zh: "點擊前往網站 ↗",
+          en: "Visit Website ↗",
+          vi: "Truy cập trang web ↗"
+        }
+      },
+      {
+        img: "img/h_2.png",
+        url: "https://has.nlma.gov.tw/house300e/",
+        isLink: true,
+        title: {
+          zh: "租金補貼",
+          en: "Rental Subsidy",
+          vi: "Trợ cấp tiền thuê nhà"
+        },
+        sub: {
+          zh: "點擊前往網站 ↗",
+          en: "Visit Website ↗",
+          vi: "Truy cập trang web ↗"
+        }
+      },
+      {
+        img: "img/h_3.png",
+        url: "https://house.nfu.edu.tw/faq",
+        isLink: true,
+        title: {
+          zh: "租屋問答",
+          en: "Rental FAQ",
+          vi: "Hỏi đáp thuê trọ"
+        },
+        sub: {
+          zh: "點擊前往網站 ↗",
+          en: "Visit Website ↗",
+          vi: "Truy cập trang web ↗"
+        }
+      },
+      {
+        img: "img/h_4.png",
+        file: "files/524552846.xlsx",
+        fileName: "看房注意.pdf",
+        isLink: false,
+        title: {
+          zh: "看房注意",
+          en: "Viewing Tips",
+          vi: "Lưu ý khi xem phòng"
+        },
+        sub: {
+          zh: "點擊直接下載 PDF",
+          en: "Click to download PDF",
+          vi: "Nhấn để tải PDF"
+        }
+      }
+    ];
+
+    function renderQuickCards() {
+      const grid = document.getElementById("quickDownloadGrid");
+      if (!grid) return;
+      grid.innerHTML = quickCards.map(card => {
+        const href = card.isLink ? card.url : card.file;
+        const attrs = card.isLink
+          ? `target="_blank" rel="noopener noreferrer"`
+          : `download="${card.fileName}"`;
+        const icon = card.isLink ? "↗" : "⬇";
+
+        return `
+          <a class="quick-card" href="${href}" ${attrs}>
+            <div class="quick-card-img-wrap">
+              <img src="${card.img}" alt="${card.title[currentLang]}" loading="lazy" />
+              <span class="quick-card-badge">${icon}</span>
+            </div>
+            <div class="quick-card-body">
+              <div class="quick-card-title">${card.title[currentLang]}</div>
+              <div class="quick-card-sub">${card.sub[currentLang]}</div>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    // 介面固定文字（三語）
+    const i18n = {
+      zh: {
+        pageTitle: "朝陽科技大學 住宿服務組 - 校外賃居與規定",
+        brandUnit: "朝陽科技大學 學生事務處 住宿服務組",
+        brandTitle: "住宿服務－校外賃居與規定",
+        pagePillText: "校外賃居與規定",
+        searchPlaceholder: "輸入關鍵字搜尋項目或說明...",
+        thTitle: "項目名稱與重點說明",
+        thType: "類別",
+        thAction: "連結／檔案",
+        emptyText: (kw) => `找不到符合「${kw}」的項目，請嘗試其他關鍵字。`,
+        footerUnitTitle: "朝陽科技大學 ｜ 學生事務處住宿服務組",
+        footerAddr: "地址：413310 台中市霧峰區吉峰東路 168 號",
+        footerTel: "電話：886-4-2332-3000 ｜ 傳真：886-4-2374-2305",
+        footerExt: "住宿服務組：分機 5087",
+        footerEmailLabel: "電子信箱：",
+        footerExtGridTitle: "校內單位分機",
+        footerCopyright: "© 朝陽科技大學 學生事務處住宿服務組",
+        backTopBtn: "回到頁面頂端 ↑"
+      },
+      en: {
+        pageTitle: "CYUT Housing Services Section - Off-Campus Housing & Regulations",
+        brandUnit: "CYUT Office of Student Affairs ｜ Housing Services Section",
+        brandTitle: "Housing Services - Off-Campus & Regulations",
+        pagePillText: "Off-Campus & Rules",
+        searchPlaceholder: "Search items or descriptions...",
+        thTitle: "Item & Key Information",
+        thType: "Category",
+        thAction: "Link / File",
+        emptyText: (kw) => `No items found matching "${kw}". Please try another keyword.`,
+        footerUnitTitle: "CYUT ｜ Housing Services Section, Office of Student Affairs",
+        footerAddr: "Address: No. 168, Jifeng E. Rd., Wufeng Dist., Taichung City 413310",
+        footerTel: "Tel: 886-4-2332-3000 ｜ Fax: 886-4-2374-2305",
+        footerExt: "Housing Services Section: Ext. 5087",
+        footerEmailLabel: "Email: ",
+        footerExtGridTitle: "Campus Extensions",
+        footerCopyright: "© CYUT Housing Services Section",
+        backTopBtn: "Back to Top ↑"
+      },
+      vi: {
+        pageTitle: "Ban Dịch vụ KTX ĐH Triều Dương - Thuê trọ ngoài trường & Quy định",
+        brandUnit: "Đại học KHKT Triều Dương ｜ Ban Dịch vụ Ký túc xá",
+        brandTitle: "Dịch vụ KTX - Thuê trọ & Quy định",
+        pagePillText: "Thuê trọ & Quy định",
+        searchPlaceholder: "Nhập từ khóa để tìm kiếm...",
+        thTitle: "Tên mục & Nội dung chính",
+        thType: "Phân loại",
+        thAction: "Liên kết / Tệp",
+        emptyText: (kw) => `Không tìm thấy mục nào phù hợp với "${kw}". Vui lòng thử từ khóa khác.`,
+        footerUnitTitle: "Đại học KHKT Triều Dương ｜ Ban Dịch vụ Ký túc xá",
+        footerAddr: "Địa chỉ: Số 168, đường Jifeng Đông, khu Vụ Phong, TP. Đài Trung 413310",
+        footerTel: "Điện thoại: 886-4-2332-3000 ｜ Fax: 886-4-2374-2305",
+        footerExt: "Ban Dịch vụ Ký túc xá: Máy lẻ 5087",
+        footerEmailLabel: "Email: ",
+        footerExtGridTitle: "Số máy lẻ các đơn vị",
+        footerCopyright: "© Ban Dịch vụ Ký túc xá ĐH Triều Dương",
+        backTopBtn: "Lên đầu trang ↑"
+      }
+    };
+
+    // 校內單位分機表（三語）
+    const extensions = [
+      { ext: "5002", zh: "學生事務處", en: "Student Affairs", vi: "Phòng Công tác SV" },
+      { ext: "5012", zh: "生活輔導組", en: "Student Life Guidance", vi: "Ban Hướng dẫn Đời sống" },
+      { ext: "5022", zh: "課外活動組", en: "Extracurricular Activities", vi: "Ban Hoạt động Ngoại khóa" },
+      { ext: "5032", zh: "衛生保健組", en: "Health Services", vi: "Ban Y tế" },
+      { ext: "5042", zh: "服務學習組", en: "Service Learning", vi: "Ban Học tập Phục vụ" },
+      { ext: "5056", zh: "學生發展中心", en: "Student Development", vi: "TT Phát triển SV" },
+      { ext: "5087", zh: "住宿服務組", en: "Housing Services", vi: "Ban Dịch vụ KTX", highlight: true },
+      { ext: "3043", zh: "校安暨軍訓室", en: "Campus Security", vi: "Phòng An ninh trường" },
+      { ext: "3059", zh: "體育室", en: "Physical Education", vi: "Phòng Thể chất" }
+    ];
+
+    // 分類標籤（三語）
+    const categories = [
+      {
+        id: "all",
+        label: { zh: "全部項目", en: "All Items", vi: "Tất cả" }
+      },
+      {
+        id: "offcampus",
+        label: { zh: "校外賃居服務與資源", en: "Off-Campus Services & Resources", vi: "Dịch vụ & Tài nguyên thuê trọ" }
+      },
+      {
+        id: "safety",
+        label: { zh: "租屋安全與補助", en: "Rental Safety & Subsidies", vi: "An toàn thuê trọ & Trợ cấp" }
+      },
+      {
+        id: "rules",
+        label: { zh: "住宿與賃居相關規定", en: "Housing & Rental Regulations", vi: "Quy định KTX & Thuê trọ" }
+      }
+    ];
+
+    // 清單內容（三語）
+    const listData = [
+      {
+        category: "offcampus",
+        title: {
+          zh: "校外租屋資訊平台與賃居查詢",
+          en: "Off-Campus Housing Information Platform",
+          vi: "Nền tảng thông tin thuê trọ ngoài trường"
+        },
+        desc: {
+          zh: "提供霧峰及學校周邊經審核之房東物件、租金範圍與房型資訊，協助學生安心找房。",
+          en: "Provides verified landlord listings, rental rates, and room types near campus in Wufeng to help students rent safely.",
+          vi: "Cung cấp thông tin phòng trọ đã kiểm duyệt, mức giá thuê và loại phòng xung quanh trường tại Vụ Phong giúp sinh viên yên tâm tìm nhà."
+        },
+        type: { zh: "平台資源", en: "Platform", vi: "Nền tảng" },
+        btnText: { zh: "前往查看", en: "View", vi: "Xem ngay" },
+        btnClass: "info",
+        link: "https://stafof.cyut.edu.tw/p/426-1003-51.php?Lang=zh-tw"
+      },
+      {
+        category: "offcampus",
+        title: {
+          zh: "學生現居地址調查與賃居登記",
+          en: "Current Residence Survey & Registration",
+          vi: "Khảo sát địa chỉ hiện tại & Đăng ký thuê trọ"
+        },
+        desc: {
+          zh: "校外賃居同學請定期更新租屋地址與聯絡方式，以便學校關懷訪視與緊急通知。",
+          en: "Off-campus students must regularly update their rental address and contact info for care visits and emergency notifications.",
+          vi: "Sinh viên thuê trọ ngoài trường vui lòng cập nhật định kỳ địa chỉ và số điện thoại để nhà trường thăm hỏi và liên lạc khi khẩn cấp."
+        },
+        type: { zh: "重要表單", en: "Form", vi: "Biểu mẫu" },
+        btnText: { zh: "下載 / 填報", en: "Download", vi: "Tải xuống" },
+        btnClass: "",
+        link: "https://stafof.cyut.edu.tw/p/426-1003-51.php?Lang=zh-tw"
+      },
+      {
+        category: "offcampus",
+        title: {
+          zh: "房屋租賃定型化契約範本與簽約須知",
+          en: "Standard Lease Contract & Signing Guide",
+          vi: "Mẫu hợp đồng thuê nhà & Lưu ý khi ký kết"
+        },
+        desc: {
+          zh: "簽約前請確認押金（最高不超過2個月）、電費計價方式、提前解約條款及修繕責任。",
+          en: "Check deposit limits (max 2 months' rent), electricity billing rates, early termination clauses, and repair responsibilities before signing.",
+          vi: "Trước khi ký hợp đồng, hãy kiểm tra tiền đặt cọc (tối đa 2 tháng tiền nhà), cách tính tiền điện, điều khoản chấm dứt sớm và trách nhiệm sửa chữa."
+        },
+        type: { zh: "法規範本", en: "Template", vi: "Biểu mẫu" },
+        btnText: { zh: "PDF", en: "PDF", vi: "PDF" },
+        btnClass: "pdf",
+        link: "https://stafof.cyut.edu.tw/p/426-1003-51.php?Lang=zh-tw"
+      },
+      {
+        category: "offcampus",
+        title: {
+          zh: "校外賃居糾紛調處與法律諮詢窗口",
+          en: "Rental Dispute Mediation & Legal Consultation",
+          vi: "Hòa giải tranh chấp thuê trọ & Tư vấn pháp lý"
+        },
+        desc: {
+          zh: "若遇押金退還、修繕爭議或租約問題，可聯繫住宿服務組（分機 5082 / 5087）協助協調。",
+          en: "For deposit refund issues, repair disputes, or lease concerns, contact the Housing Services Section (Ext. 5082 / 5087).",
+          vi: "Nếu gặp vấn đề hoàn cọc, tranh chấp sửa chữa hoặc hợp đồng, vui lòng liên hệ Ban Dịch vụ KTX (máy lẻ 5082 / 5087) để được hỗ trợ."
+        },
+        type: { zh: "輔導窗口", en: "Contact", vi: "Liên hệ" },
+        btnText: { zh: "聯絡我們", en: "Contact", vi: "Liên hệ" },
+        btnClass: "info",
+        link: "mailto:stafof@cyut.edu.tw"
+      },
+      {
+        category: "safety",
+        title: {
+          zh: "校外賃居安全評核標章與自我檢核",
+          en: "Rental Safety Certification & Self-Checklist",
+          vi: "Chứng nhận an toàn thuê trọ & Tự kiểm tra"
+        },
+        desc: {
+          zh: "租屋時應留意防火逃生通道、滅火器有效期限、一氧化碳防範及熱水器安裝位置。",
+          en: "Always check fire escape routes, fire extinguisher expiration dates, carbon monoxide safety, and water heater installation.",
+          vi: "Khi thuê nhà cần lưu ý lối thoát hiểm phòng cháy, hạn sử dụng bình chữa cháy, phòng chống ngộ độc khí CO và vị trí lắp bình nóng lạnh."
+        },
+        type: { zh: "安全重點", en: "Safety", vi: "An toàn" },
+        btnText: { zh: "查看重點", en: "Details", vi: "Chi tiết" },
+        btnClass: "info",
+        link: "https://stafof.cyut.edu.tw/p/426-1003-51.php?Lang=zh-tw"
+      },
+      {
+        category: "safety",
+        title: {
+          zh: "大專校院弱勢學生校外租金補貼",
+          en: "Off-Campus Rental Subsidy for Disadvantaged Students",
+          vi: "Trợ cấp tiền thuê nhà cho sinh viên hoàn cảnh khó khăn"
+        },
+        desc: {
+          zh: "符合低收入戶、中低收入戶或大專弱勢助學資格之校外賃居生，可依公告期間提出申請。",
+          en: "Students meeting low-income, middle-low-income, or financial aid eligibility may apply during the announced period.",
+          vi: "Sinh viên thuộc diện hộ nghèo, cận nghèo hoặc diện trợ cấp khó khăn có thể nộp đơn trong thời gian thông báo."
+        },
+        type: { zh: "補助申請", en: "Subsidy", vi: "Trợ cấp" },
+        btnText: { zh: "PDF", en: "PDF", vi: "PDF" },
+        btnClass: "pdf",
+        link: "https://stafof.cyut.edu.tw/p/426-1003-51.php?Lang=zh-tw"
+      },
+      {
+        category: "safety",
+        title: {
+          zh: "緊急聯絡電話與24小時校安通報",
+          en: "Emergency Contacts & 24-Hour Campus Security",
+          vi: "Số điện thoại khẩn cấp & Báo cáo an ninh 24/7"
+        },
+        desc: {
+          zh: "校外發生突發意外或緊急狀況時，請立即撥打校安專線或住宿服務組協助處理。",
+          en: "In case of accidents or emergencies off campus, call the Campus Security Center or Housing Services immediately.",
+          vi: "Khi xảy ra tai nạn hoặc tình huống khẩn cấp ngoài trường, vui lòng gọi ngay đường dây nóng an ninh hoặc Ban Dịch vụ KTX."
+        },
+        type: { zh: "緊急應變", en: "Emergency", vi: "Khẩn cấp" },
+        btnText: { zh: "前往查看", en: "View", vi: "Xem ngay" },
+        btnClass: "pdf",
+        link: "https://stafof.cyut.edu.tw/p/426-1003-51.php?Lang=zh-tw"
+      },
+      {
+        category: "rules",
+        title: {
+          zh: "朝陽科技大學學生校外賃居輔導要點",
+          en: "CYUT Guidelines for Off-Campus Housing Guidance",
+          vi: "Quy chế hướng dẫn thuê trọ ngoài trường ĐH Triều Dương"
+        },
+        desc: {
+          zh: "規範學校推動校外賃居關懷訪視、租屋安全認證、績優房東評選及相關輔導機制。",
+          en: "Outlines university policies for care visits, safety certification, outstanding landlord selection, and student support.",
+          vi: "Quy định cơ chế thăm hỏi sinh viên thuê trọ, chứng nhận an toàn, bình chọn chủ trọ uy tín và các hoạt động hỗ trợ."
+        },
+        type: { zh: "相關規定", en: "Regulation", vi: "Quy định" },
+        btnText: { zh: "PDF", en: "PDF", vi: "PDF" },
+        btnClass: "pdf",
+        link: "https://stafof.cyut.edu.tw/p/426-1003-51.php?Lang=zh-tw"
+      },
+      {
+        category: "rules",
+        title: {
+          zh: "學生宿舍住宿同意書暨生活公約",
+          en: "Dormitory Agreement & Living Covenant",
+          vi: "Bản cam kết nội trú & Nội quy sinh hoạt KTX"
+        },
+        desc: {
+          zh: "校內住宿生應遵守之門禁、安寧、安全及公共區域維護等生活規範（含中文及多語版本）。",
+          en: "Covers access control, quiet hours, safety, and shared area rules for on-campus residents (Chinese & multilingual).",
+          vi: "Quy định về giờ giấc ra vào, giữ yên lặng, an toàn và bảo vệ khu vực chung cho sinh viên nội trú (có bản đa ngôn ngữ)."
+        },
+        type: { zh: "宿舍規定", en: "Dorm Rules", vi: "Nội quy KTX" },
+        btnText: { zh: "PDF", en: "PDF", vi: "PDF" },
+        btnClass: "pdf",
+        link: "https://stafof.cyut.edu.tw/p/426-1003-51.php?Lang=zh-tw"
+      },
+      {
+        category: "rules",
+        title: {
+          zh: "學生宿舍違規扣點與退宿管理規定",
+          en: "Dormitory Violation Demerits & Check-Out Regulations",
+          vi: "Quy định trừ điểm vi phạm & Buộc rời khỏi KTX"
+        },
+        desc: {
+          zh: "說明宿舍內禁止事項（如私帶違禁電器、吸菸、留宿外客等）之處理與申訴流程。",
+          en: "Details penalties and appeal procedures for prohibited items and behaviors (e.g., banned appliances, smoking, overnight guests).",
+          vi: "Hướng dẫn quy trình xử lý và khiếu nại đối với các hành vi bị cấm (thiết bị điện cấm, hút thuốc, chứa người ngoài qua đêm...)."
+        },
+        type: { zh: "宿舍規定", en: "Dorm Rules", vi: "Nội quy KTX" },
+        btnText: { zh: "PDF", en: "PDF", vi: "PDF" },
+        btnClass: "pdf",
+        link: "https://stafof.cyut.edu.tw/p/426-1003-51.php?Lang=zh-tw"
+      }
+    ];
+
+    function renderExtensions() {
+      const grid = document.getElementById("extGrid");
+      grid.innerHTML = extensions.map(item => `
+        <div class="ext-card ${item.highlight ? "highlight" : ""}">
+          <span>${item[currentLang]}</span>
+          <span>${item.ext}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("filterTabs");
+      tabsContainer.innerHTML = "";
+      categories.forEach(cat => {
+        const count = cat.id === "all"
+          ? listData.length
+          : listData.filter(item => item.category === cat.id).length;
+        const btn = document.createElement("button");
+        btn.className = `filter-btn ${activeCategory === cat.id ? "active" : ""}`;
+        btn.textContent = `${cat.label[currentLang]} (${count})`;
+        btn.onclick = () => {
+          activeCategory = cat.id;
+          renderTabs();
+          renderList();
+        };
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function renderList() {
+      const container = document.getElementById("listContainer");
+      const t = i18n[currentLang];
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      container.innerHTML = "";
+
+      const targetCategories = activeCategory === "all"
+        ? categories.filter(c => c.id !== "all")
+        : categories.filter(c => c.id === activeCategory);
+
+      let totalShown = 0;
+
+      targetCategories.forEach(cat => {
+        const items = listData.filter(item => {
+          const matchCat = item.category === cat.id;
+          const matchKey = !keyword ||
+            item.title[currentLang].toLowerCase().includes(keyword) ||
+            item.desc[currentLang].toLowerCase().includes(keyword) ||
+            item.type[currentLang].toLowerCase().includes(keyword);
+          return matchCat && matchKey;
+        });
+
+        if (items.length === 0) return;
+        totalShown += items.length;
+
+        const section = document.createElement("section");
+        section.className = "list-group-card";
+
+        const rowsHtml = items.map(item => `
+          <tr>
+            <td>
+              <div class="item-title">${item.title[currentLang]}</div>
+              <div class="item-desc">${item.desc[currentLang]}</div>
+            </td>
+            <td class="col-type">
+              <span class="tag-pill ${item.category === "rules" ? "rule" : ""}">${item.type[currentLang]}</span>
+            </td>
+            <td class="col-action">
+              <a class="action-btn ${item.btnClass}" href="${item.link}" target="_blank" rel="noopener noreferrer">${item.btnText[currentLang]}</a>
+            </td>
+          </tr>
+        `).join("");
+
+        section.innerHTML = `
+          <div class="list-group-header">
+            <h2 class="list-group-title">${cat.label[currentLang]}</h2>
+            <span class="list-count-badge">${items.length}</span>
+          </div>
+          <table class="list-table">
+            <thead>
+              <tr>
+                <th>${t.thTitle}</th>
+                <th class="col-type">${t.thType}</th>
+                <th class="col-action">${t.thAction}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        `;
+        container.appendChild(section);
+      });
+
+      if (totalShown === 0) {
+        container.innerHTML = `<div class="empty-state">${t.emptyText(keyword)}</div>`;
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+
+      // 切換 <html lang> 與網頁標題
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
+      document.title = t.pageTitle;
+
+      // 更新按鈕 active 狀態
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      // 更新頁首與頁尾固定文字
+      Object.keys(t).forEach(id => {
+        if (id === "searchPlaceholder") {
+          document.getElementById("searchInput").placeholder = t[id];
+        } else {
+          const el = document.getElementById(id);
+          if (el && typeof t[id] === "string") el.textContent = t[id];
+        }
+      });
+
+      // 重新渲染快速下載圖卡、分機表、篩選標籤與直式條列清單
+      renderQuickCards();
+      renderExtensions();
+      renderTabs();
+      renderList();
+    }
+
+    // 初始載入
+    setLanguage("zh");
+  </script>
+</body>
+</html>
